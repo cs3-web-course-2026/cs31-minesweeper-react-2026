@@ -1,0 +1,75 @@
+import { CELL_STATE, NEIGHBOUR_OFFSETS } from '../constants/game';
+
+export function createBoard(rows, cols) {
+  return Array.from({ length: rows }, (unusedRowValue, row) =>
+    Array.from({ length: cols }, (unusedColValue, col) => ({
+      row,
+      col,
+      type: 'empty',
+      state: CELL_STATE.CLOSED,
+      neighborMines: 0,
+    })),
+  );
+}
+
+export function isInBounds(board, row, col) {
+  return row >= 0 && row < board.length && col >= 0 && col < board[0].length;
+}
+
+export function getNeighbourPositions(board, row, col) {
+  return NEIGHBOUR_OFFSETS.map(([directionalRow, directionalCol]) => ({
+    row: row + directionalRow,
+    col: col + directionalCol,
+  })).filter((position) => isInBounds(board, position.row, position.col));
+}
+
+export function placeMines(board, mineCount, safeRow, safeCol) {
+  const candidates = [];
+
+  for (let row = 0; row < board.length; row += 1) {
+    for (let col = 0; col < board[row].length; col += 1) {
+      if (row !== safeRow || col !== safeCol) {
+        candidates.push({ row, col });
+      }
+    }
+  }
+
+  for (let index = candidates.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [candidates[index], candidates[swapIndex]] = [
+      candidates[swapIndex],
+      candidates[index],
+    ];
+  }
+
+  const minePositions = candidates.slice(0, mineCount);
+  const boardWithMines = board.map((boardRow) =>
+    boardRow.map((cell) => ({
+      ...cell,
+      type: minePositions.some(
+        (position) => position.row === cell.row && position.col === cell.col,
+      )
+        ? 'mine'
+        : 'empty',
+    })),
+  );
+
+  return boardWithMines.map((boardRow) =>
+    boardRow.map((cell) => {
+      if (cell.type === 'mine') {
+        return cell;
+      }
+
+      const neighborMines = getNeighbourPositions(
+        boardWithMines,
+        cell.row,
+        cell.col,
+      ).filter(
+        (position) =>
+          boardWithMines[position.row][position.col].type === 'mine',
+      ).length;
+
+      return { ...cell, neighborMines };
+    }),
+  );
+}

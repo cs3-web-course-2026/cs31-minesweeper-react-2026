@@ -92,7 +92,8 @@ function Game() {
     {
       id: 5,
       title: 'Сапер',
-      description: 'Класична гра з таймером, прапорцями та визначенням перемоги й поразки.',
+      description:
+        'Класична гра з таймером, прапорцями та визначенням перемоги й поразки.',
       author: 'Kharyna Serhii',
       link: 'kharyna-serhii',
       difficulty: 'Beginner',
@@ -127,11 +128,12 @@ function Game() {
       link: 'bragina-alona',
       difficulty: 'Intermediate',
       status: 'Complete',
-     },
-     {
+    },
+    {
       id: 15,
       title: 'Зелений сапер',
-      description: 'Класична гра з таймером, прапорцями та визначенням перемоги й поразки.',
+      description:
+        'Класична гра з таймером, прапорцями та визначенням перемоги й поразки.',
       author: 'Vasylchenko Alina',
       link: 'vasylchenko-alina',
       difficulty: 'Beginner',
@@ -156,7 +158,7 @@ function Game() {
       link: 'isaieva-anna',
       difficulty: 'Intermediate',
       status: 'Complete',
-      },
+    },
     {
       id: 16,
       title: 'Minesweeper by Ivan Hrabovyi',
@@ -204,6 +206,16 @@ function Game() {
         'A React implementation of classic Minesweeper with a timer, flags, and recursive cell reveal.',
       author: 'Petro Dubina',
       link: 'dubina-petro',
+      difficulty: 'Intermediate',
+      status: 'Complete',
+    },
+    {
+      id: 222,
+      title: 'Classic Minesweeper by Nikita Shevchenko',
+      description:
+        'A React migration of the classic 16×16 Minesweeper game with 40 mines, flood-fill reveal, flags, timer, and win/loss detection.',
+      author: 'Shevchenko Nikita',
+      link: 'shevchenko-nikita',
       difficulty: 'Intermediate',
       status: 'Complete',
     },
