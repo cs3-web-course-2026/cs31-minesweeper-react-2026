@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Cell from './Cell';
+import styles from './Board.module.css';
 
 const SIZE = 8;
 const MINES = 10;
@@ -93,7 +94,7 @@ function Board() {
     <div>
       <h2>{gameOver ? (won ? 'You won!' : 'Game over!') : 'Minesweeper'}</h2>
 
-      <div className="board">
+      <div className={styles.board}>
         {board.map((row, rowIndex) =>
           row.map((cell, colIndex) => (
             <Cell
@@ -106,7 +107,9 @@ function Board() {
         )}
       </div>
 
-      <button onClick={restartGame}>Restart</button>
+      <button className={styles.restart} onClick={restartGame}>
+  Restart
+</button>
     </div>
   );
 }
