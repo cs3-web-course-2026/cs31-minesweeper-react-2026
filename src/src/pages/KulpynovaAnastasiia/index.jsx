@@ -1,8 +1,10 @@
+import Board from './Board';
+
 function KulpynovaAnastasiia() {
   return (
     <div>
       <h1>Minesweeper</h1>
-      <p>My React Minesweeper game</p>
+      <Board />
     </div>
   );
 }
