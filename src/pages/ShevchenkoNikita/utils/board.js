@@ -1,5 +1,23 @@
 import { CELL_STATE, NEIGHBOUR_OFFSETS } from '../constants/game';
 
+function createSeededRandom(seed) {
+  let currentSeed = seed >>> 0;
+
+  return () => {
+    currentSeed = (currentSeed + 0x6d2b79f5) >>> 0;
+    let randomValue = currentSeed;
+    randomValue = Math.imul(
+      randomValue ^ (randomValue >>> 15),
+      randomValue | 1,
+    );
+    randomValue ^=
+      randomValue +
+      Math.imul(randomValue ^ (randomValue >>> 7), randomValue | 61);
+
+    return ((randomValue ^ (randomValue >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 export function createBoard(rows, cols) {
   return Array.from({ length: rows }, (unusedRowValue, row) =>
     Array.from({ length: cols }, (unusedColValue, col) => ({
@@ -23,7 +41,7 @@ export function getNeighbourPositions(board, row, col) {
   })).filter((position) => isInBounds(board, position.row, position.col));
 }
 
-export function placeMines(board, mineCount, safeRow, safeCol) {
+export function placeMines(board, mineCount, safeRow, safeCol, mineSeed) {
   const candidates = [];
 
   for (let row = 0; row < board.length; row += 1) {
@@ -34,8 +52,10 @@ export function placeMines(board, mineCount, safeRow, safeCol) {
     }
   }
 
+  const random = createSeededRandom(mineSeed);
+
   for (let index = candidates.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(Math.random() * (index + 1));
+    const swapIndex = Math.floor(random() * (index + 1));
     [candidates[index], candidates[swapIndex]] = [
       candidates[swapIndex],
       candidates[index],

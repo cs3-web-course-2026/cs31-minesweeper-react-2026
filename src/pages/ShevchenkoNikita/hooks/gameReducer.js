@@ -34,7 +34,13 @@ export function gameReducer(state, action) {
 
       const preparedBoard = hasPlacedMines(state.board)
         ? state.board
-        : placeMines(state.board, state.minesCount, action.row, action.col);
+        : placeMines(
+            state.board,
+            state.minesCount,
+            action.row,
+            action.col,
+            action.mineSeed,
+          );
       const revealedBoard = revealCell(preparedBoard, action.row, action.col);
 
       if (revealedBoard[action.row][action.col].type === 'mine') {

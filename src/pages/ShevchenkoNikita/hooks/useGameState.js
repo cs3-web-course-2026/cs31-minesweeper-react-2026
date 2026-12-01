@@ -19,7 +19,8 @@ export function useGameState() {
   useTimer(state.gameStatus === GAME_STATUS.PROCESS, handleTick);
 
   const revealCell = useCallback((row, col) => {
-    dispatch({ type: GAME_ACTION.REVEAL, row, col });
+    const mineSeed = crypto.getRandomValues(new Uint32Array(1))[0];
+    dispatch({ type: GAME_ACTION.REVEAL, row, col, mineSeed });
   }, []);
 
   const toggleFlag = useCallback((row, col) => {
