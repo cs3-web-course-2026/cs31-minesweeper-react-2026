@@ -1,7 +1,9 @@
+import styles from './Cell.module.css';
+
 function Cell({ value, isRevealed, onClick }) {
   return (
     <button
-      className={`cell ${isRevealed ? 'revealed' : ''}`}
+      className={`${styles.cell} ${isRevealed ? styles.revealed : ''}`}
       onClick={onClick}
       disabled={isRevealed}
     >
