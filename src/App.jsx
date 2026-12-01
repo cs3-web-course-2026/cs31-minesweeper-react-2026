@@ -1,4 +1,3 @@
-import KulpynovaAnastasiia from './pages/KulpynovaAnastasiia';
 import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
@@ -17,6 +16,7 @@ import BraginaAlona from './pages/BraginaAlona';
 import KorzhykAnton from './pages/KorzhykAnton';
 import ZhydkovOleksandr from './pages/ZhydkovOleksandr';
 import DubinaPetro from './pages/DubinaPetro';
+import KulpynovaAnastasiia from './pages/KulpynovaAnastasiia';
 
 function App() {
   return (
