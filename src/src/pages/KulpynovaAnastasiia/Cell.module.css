@@ -1,0 +1,19 @@
+.cell {
+  width: 40px;
+  height: 40px;
+  background-color: #c0c0c0;
+  border: 3px outset #eeeeee;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cell:hover:not(:disabled) {
+  background-color: #d6d6d6;
+}
+
+.revealed {
+  background-color: #e0e0e0;
+  border: 1px solid #999999;
+  cursor: default;
+}
