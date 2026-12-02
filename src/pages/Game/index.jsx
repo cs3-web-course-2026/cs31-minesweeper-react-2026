@@ -194,6 +194,24 @@ function Game() {
         'Three difficulty levels, safe first click, best times saved per level, built from small components with hooks and CSS Modules',
       author: 'Anastasiia Shevchenko',
       link: 'shevchenko-anastasiia',
+     },
+     {
+      id: 220,
+      title: 'Minesweeper by Oleksandr Zhydkov',
+      description:
+        'React Minesweeper with CSS Modules, a custom useMinesweeper hook, flood-fill reveal, flags, timer, and win/lose detection.',
+      author: 'Zhydkov Oleksandr',
+      link: 'zhydkov-oleksandr',
+      difficulty: 'Intermediate',
+      status: 'Complete',
+    },
+    {
+      id: 221,
+      title: 'Classic Minesweeper by Petro Dubina',
+      description:
+        'A React implementation of classic Minesweeper with a timer, flags, and recursive cell reveal.',
+      author: 'Petro Dubina',
+      link: 'dubina-petro',
       difficulty: 'Intermediate',
       status: 'Complete',
     },
