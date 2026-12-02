@@ -1,7 +1,7 @@
+
 import { useState, useEffect } from 'react';
 import Cell from './Cell';
 import Timer from './Timer';
-import styles from './Board.module.css';
 import styles from './Board.module.css';
 
 const SIZE = 8;
@@ -13,6 +13,7 @@ function createBoard() {
       mine: false,
       value: 0,
       revealed: false,
+      flagged: false,
     })),
   );
 
@@ -59,22 +60,31 @@ function Board() {
   const [board, setBoard] = useState(createBoard);
   const [gameOver, setGameOver] = useState(false);
   const [won, setWon] = useState(false);
-const [seconds, setSeconds] = useState(0);
+  const [seconds, setSeconds] = useState(0);
 
-useEffect(() => {
-  if (gameOver) return;
+  useEffect(() => {
+    if (gameOver) return;
 
-  const interval = setInterval(() => {
-    setSeconds((prev) => prev + 1);
-  }, 1000);
+    const interval = setInterval(() => {
+      setSeconds((prev) => prev + 1);
+    }, 1000);
 
-  return () => clearInterval(interval);
-}, [gameOver]);
-  
+    return () => clearInterval(interval);
+  }, [gameOver]);
+
   function revealCell(row, col) {
-    if (gameOver || board[row][col].revealed) return;
+    if (
+      gameOver ||
+      board[row][col].revealed ||
+      board[row][col].flagged
+    ) {
+      return;
+    }
 
-    const newBoard = board.map((r) => r.map((cell) => ({ ...cell })));
+    const newBoard = board.map((r) =>
+      r.map((cell) => ({ ...cell })),
+    );
+
     newBoard[row][col].revealed = true;
 
     if (newBoard[row][col].mine) {
@@ -83,16 +93,31 @@ useEffect(() => {
           if (cell.mine) cell.revealed = true;
         }),
       );
+
       setGameOver(true);
     } else {
       const safeCells = newBoard.flat().filter((cell) => !cell.mine);
-      const revealedSafeCells = safeCells.filter((cell) => cell.revealed);
+      const revealedSafeCells = safeCells.filter(
+        (cell) => cell.revealed,
+      );
 
       if (revealedSafeCells.length === safeCells.length) {
         setGameOver(true);
         setWon(true);
       }
     }
+
+    setBoard(newBoard);
+  }
+
+  function toggleFlag(row, col) {
+    if (gameOver || board[row][col].revealed) return;
+
+    const newBoard = board.map((r) =>
+      r.map((cell) => ({ ...cell })),
+    );
+
+    newBoard[row][col].flagged = !newBoard[row][col].flagged;
 
     setBoard(newBoard);
   }
@@ -105,10 +130,17 @@ useEffect(() => {
   }
 
   return (
-    <div>
-      <h2>{gameOver ? (won ? 'You won!' : 'Game over!') : 'Minesweeper'}</h2>
-<Timer seconds={seconds} />
-      
+    <div className={styles.container}>
+      <h2>
+        {gameOver
+          ? won
+            ? 'You won!'
+            : 'Game over!'
+          : 'Minesweeper'}
+      </h2>
+
+      <Timer seconds={seconds} />
+
       <div className={styles.board}>
         {board.map((row, rowIndex) =>
           row.map((cell, colIndex) => (
@@ -116,15 +148,20 @@ useEffect(() => {
               key={`${rowIndex}-${colIndex}`}
               value={cell.mine ? '💣' : cell.value || ''}
               isRevealed={cell.revealed}
+              isFlagged={cell.flagged}
               onClick={() => revealCell(rowIndex, colIndex)}
+              onRightClick={() => toggleFlag(rowIndex, colIndex)}
             />
           )),
         )}
       </div>
 
-      <button className={styles.restart} onClick={restartGame}>
-  Restart
-</button>
+      <button
+        className={styles.restart}
+        onClick={restartGame}
+      >
+        Restart
+      </button>
     </div>
   );
 }
