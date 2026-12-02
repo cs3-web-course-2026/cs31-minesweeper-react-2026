@@ -25,6 +25,9 @@ function CellButton({ cell, row, col, isExploded, onReveal, onFlag }) {
     styles.cell,
     isOpen ? styles.open : styles.closed,
     isOpen && cell.type === 'mine' ? styles.mine : '',
+    isOpen && cell.type !== 'mine' && cell.neighborMines > 0
+      ? styles[`number${cell.neighborMines}`]
+      : '',
     isExploded ? styles.exploded : '',
   ]
     .filter(Boolean)

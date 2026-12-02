@@ -18,16 +18,16 @@ export function useGameState() {
   );
   useTimer(state.gameStatus === GAME_STATUS.PROCESS, handleTick);
 
-  const revealCell = useCallback((row, col) => {
+  const handleRevealCell = useCallback((row, col) => {
     const mineSeed = crypto.getRandomValues(new Uint32Array(1))[0];
     dispatch({ type: GAME_ACTION.REVEAL, row, col, mineSeed });
   }, []);
 
-  const toggleFlag = useCallback((row, col) => {
+  const handleToggleFlag = useCallback((row, col) => {
     dispatch({ type: GAME_ACTION.TOGGLE_FLAG, row, col });
   }, []);
 
-  const restart = useCallback(() => {
+  const handleRestart = useCallback(() => {
     dispatch({ type: GAME_ACTION.RESTART });
   }, []);
 
@@ -37,8 +37,8 @@ export function useGameState() {
     elapsedSeconds: state.elapsedSeconds,
     minesRemaining: state.minesCount - countFlags(state.board),
     explodedMine: state.explodedMine,
-    revealCell,
-    toggleFlag,
-    restart,
+    revealCell: handleRevealCell,
+    toggleFlag: handleToggleFlag,
+    restart: handleRestart,
   };
 }
