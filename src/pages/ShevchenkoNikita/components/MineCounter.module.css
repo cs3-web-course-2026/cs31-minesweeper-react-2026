@@ -1,0 +1,16 @@
+@font-face {
+  font-family: 'DSEG7';
+  src: url('../assets/fonts/DSEG7Classic-Bold.ttf');
+}
+
+.counter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: min(22vw, 150px);
+  height: clamp(52px, 8vw, 70px);
+  font-family: 'DSEG7', monospace;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  color: red;
+  background: black;
+}
