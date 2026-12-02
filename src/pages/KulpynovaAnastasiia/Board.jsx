@@ -132,11 +132,9 @@ function Board() {
   return (
     <div className={styles.container}>
       <h2>
-        {gameOver
-          ? won
-            ? 'You won!'
-            : 'Game over!'
-          : 'Minesweeper'}
+      {!gameOver && 'Minesweeper'}
+{gameOver && won && 'You won!'}
+{gameOver && !won && 'Game over!'}
       </h2>
 
       <Timer seconds={seconds} />
@@ -156,10 +154,13 @@ function Board() {
         )}
       </div>
 
-      <button
-        className={styles.restart}
-        onClick={restartGame}
-      >
+    <button
+  type="button"
+  className={styles.restart}
+  onClick={restartGame}
+>
+  Restart
+</button>
         Restart
       </button>
     </div>
