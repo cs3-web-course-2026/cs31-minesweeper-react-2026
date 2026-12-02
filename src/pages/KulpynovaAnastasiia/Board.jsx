@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import Cell from './Cell';
 import Timer from './Timer';
@@ -63,7 +62,7 @@ function Board() {
   const [seconds, setSeconds] = useState(0);
 
   useEffect(() => {
-    if (gameOver) return;
+    if (gameOver) return undefined;
 
     const interval = setInterval(() => {
       setSeconds((prev) => prev + 1);
@@ -132,9 +131,9 @@ function Board() {
   return (
     <div className={styles.container}>
       <h2>
-      {!gameOver && 'Minesweeper'}
-{gameOver && won && 'You won!'}
-{gameOver && !won && 'Game over!'}
+        {!gameOver && 'Minesweeper'}
+        {gameOver && won && 'You won!'}
+        {gameOver && !won && 'Game over!'}
       </h2>
 
       <Timer seconds={seconds} />
@@ -154,13 +153,11 @@ function Board() {
         )}
       </div>
 
-    <button
-  type="button"
-  className={styles.restart}
-  onClick={restartGame}
->
-  Restart
-</button>
+      <button
+        type="button"
+        className={styles.restart}
+        onClick={restartGame}
+      >
         Restart
       </button>
     </div>
