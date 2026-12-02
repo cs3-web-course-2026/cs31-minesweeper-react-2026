@@ -1,0 +1,27 @@
+
+.container {
+  text-align: center;
+  padding: 20px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 40px);
+  gap: 3px;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.restart {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background-color: #4caf50;
+  color: white;
+}
+
+.restart:hover {
+  background-color: #45a049;
+}

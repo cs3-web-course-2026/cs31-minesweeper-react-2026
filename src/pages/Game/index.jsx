@@ -207,6 +207,16 @@ function Game() {
       difficulty: 'Intermediate',
       status: 'Complete',
     },
+        {
+      id: 222,
+      title: 'Minesweeper by Anastasiia Kulpynova',
+      description:
+        'A React Minesweeper game with a grid, mine generation, cell revealing, and win/lose detection.',
+      author: 'Kulpynova Anastasiia',
+      link: 'kulpynova-anastasiia',
+      difficulty: 'Beginner',
+      status: 'In Progress',
+    },
   ];
 
   return (

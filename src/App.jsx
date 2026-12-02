@@ -16,6 +16,7 @@ import BraginaAlona from './pages/BraginaAlona';
 import KorzhykAnton from './pages/KorzhykAnton';
 import ZhydkovOleksandr from './pages/ZhydkovOleksandr';
 import DubinaPetro from './pages/DubinaPetro';
+import KulpynovaAnastasiia from './pages/KulpynovaAnastasiia';
 
 function App() {
   return (
@@ -40,6 +41,7 @@ function App() {
         <Route path="umrykhina-kseniia" element={<UmrykhinaKseniia />} />
         <Route path="zhydkov-oleksandr" element={<ZhydkovOleksandr />} />
         <Route path="dubina-petro" element={<DubinaPetro />} />
+        <Route path="kulpynova-anastasiia" element={<KulpynovaAnastasiia />} />
       </Route>
     </Routes>
   );
