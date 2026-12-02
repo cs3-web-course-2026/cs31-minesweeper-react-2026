@@ -3,8 +3,8 @@ import styles from './Cell.module.css';
 function Cell({ value, isRevealed, isFlagged, onClick, onRightClick }) {
   return (
     <button
-  type="button"
-  className={`${styles.cell} ${isRevealed ? styles.revealed : ''}`}
+      type="button"
+      className={`${styles.cell} ${isRevealed ? styles.revealed : ''}`}
       onClick={onClick}
       onContextMenu={(event) => {
         event.preventDefault();
@@ -12,8 +12,8 @@ function Cell({ value, isRevealed, isFlagged, onClick, onRightClick }) {
       }}
       disabled={isRevealed}
     >
-     {isFlagged && '🚩'}
-{!isFlagged && isRevealed && value}
+      {isFlagged && '🚩'}
+      {!isFlagged && isRevealed && value}
     </button>
   );
 }
