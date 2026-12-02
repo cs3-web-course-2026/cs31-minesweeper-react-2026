@@ -1,13 +1,16 @@
-
 .cell {
   width: 40px;
   height: 40px;
   background-color: #c0c0c0;
-  border: 3px outset #eeeeee;
+  border: 3px outset #eee;
   font-size: 18px;
   font-weight: bold;
   cursor: pointer;
   padding: 0;
+}
+
+.cell:disabled {
+  opacity: 1;
 }
 
 .cell:hover:not(:disabled) {
@@ -16,10 +19,6 @@
 
 .revealed {
   background-color: #e0e0e0;
-  border: 1px solid #999999;
+  border: 1px solid #999;
   cursor: default;
-}
-
-.cell:disabled {
-  opacity: 1;
 }
