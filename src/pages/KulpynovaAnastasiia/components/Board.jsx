@@ -2,6 +2,8 @@
 import { useState, useEffect } from 'react';
 import Cell from './Cell';
 import Timer from './Timer';
+import GameStatus from './components/GameStatus';
+import RestartButton from './components/RestartButton';
 import styles from './Board.module.css';
 
 const SIZE = 8;
@@ -162,11 +164,7 @@ function Board() {
 
   return (
     <div className={styles.container}>
-      <h2>
-        {!gameOver && 'Minesweeper'}
-        {gameOver && won && 'You won!'}
-        {gameOver && !won && 'Game over!'}
-      </h2>
+      <GameStatus gameOver={gameOver} won={won} />
 
       <Timer seconds={seconds} />
 
@@ -187,13 +185,7 @@ function Board() {
         )}
       </div>
 
-      <button
-        type="button"
-        className={styles.restart}
-        onClick={restartGame}
-      >
-        Restart
-      </button>
+      <RestartButton onRestart={restartGame} />
     </div>
   );
 }
