@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import Cell from './Cell';
 import Timer from './Timer';
@@ -61,6 +62,9 @@ function Board() {
   const [won, setWon] = useState(false);
   const [seconds, setSeconds] = useState(0);
 
+  const flaggedCount = board.flat().filter((cell) => cell.flagged).length;
+  const minesLeft = MINES - flaggedCount;
+
   useEffect(() => {
     if (gameOver) return undefined;
 
@@ -84,8 +88,6 @@ function Board() {
       r.map((cell) => ({ ...cell })),
     );
 
-    newBoard[row][col].revealed = true;
-
     if (newBoard[row][col].mine) {
       newBoard.forEach((r) =>
         r.forEach((cell) => {
@@ -95,6 +97,37 @@ function Board() {
 
       setGameOver(true);
     } else {
+      const queue = [[row, col]];
+
+      while (queue.length > 0) {
+        const [currentRow, currentCol] = queue.shift();
+        const currentCell = newBoard[currentRow][currentCol];
+
+        if (currentCell.revealed || currentCell.flagged) {
+          continue;
+        }
+
+        currentCell.revealed = true;
+
+        if (currentCell.value === 0) {
+          for (let r = currentRow - 1; r <= currentRow + 1; r++) {
+            for (let c = currentCol - 1; c <= currentCol + 1; c++) {
+              if (
+                r >= 0 &&
+                r < SIZE &&
+                c >= 0 &&
+                c < SIZE &&
+                !newBoard[r][c].mine &&
+                !newBoard[r][c].revealed &&
+                !newBoard[r][c].flagged
+              ) {
+                queue.push([r, c]);
+              }
+            }
+          }
+        }
+      }
+
       const safeCells = newBoard.flat().filter((cell) => !cell.mine);
       const revealedSafeCells = safeCells.filter(
         (cell) => cell.revealed,
@@ -117,7 +150,6 @@ function Board() {
     );
 
     newBoard[row][col].flagged = !newBoard[row][col].flagged;
-
     setBoard(newBoard);
   }
 
@@ -137,6 +169,8 @@ function Board() {
       </h2>
 
       <Timer seconds={seconds} />
+
+      <p>Mines left: {minesLeft}</p>
 
       <div className={styles.board}>
         {board.map((row, rowIndex) =>
