@@ -36,6 +36,7 @@ export function useGameState() {
     gameStatus: state.gameStatus,
     elapsedSeconds: state.elapsedSeconds,
     minesRemaining: state.minesCount - countFlags(state.board),
+    explodedMine: state.explodedMine,
     revealCell,
     toggleFlag,
     restart,

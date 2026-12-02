@@ -14,6 +14,7 @@ export function createInitialState() {
     gameStatus: GAME_STATUS.IDLE,
     elapsedSeconds: 0,
     minesCount: MINES_COUNT,
+    explodedMine: null,
   };
 }
 
@@ -48,6 +49,7 @@ export function gameReducer(state, action) {
           ...state,
           board: revealAllMines(revealedBoard),
           gameStatus: GAME_STATUS.LOSE,
+          explodedMine: { row: action.row, col: action.col },
         };
       }
 

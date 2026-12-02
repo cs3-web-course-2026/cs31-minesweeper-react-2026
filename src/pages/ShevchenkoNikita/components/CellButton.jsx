@@ -18,16 +18,14 @@ function getCellDescription(cell, row, col) {
   return `Row ${row + 1}, column ${col + 1}, open, ${cell.neighborMines} adjacent mines`;
 }
 
-function CellButton({ cell, row, col, onReveal, onFlag }) {
+function CellButton({ cell, row, col, isExploded, onReveal, onFlag }) {
   const isOpen = cell.state === CELL_STATE.OPEN;
   const isFlagged = cell.state === CELL_STATE.FLAGGED;
   const cellClassName = [
     styles.cell,
     isOpen ? styles.open : styles.closed,
     isOpen && cell.type === 'mine' ? styles.mine : '',
-    isOpen && cell.neighborMines > 0
-      ? styles[`number${cell.neighborMines}`]
-      : '',
+    isExploded ? styles.exploded : '',
   ]
     .filter(Boolean)
     .join(' ');

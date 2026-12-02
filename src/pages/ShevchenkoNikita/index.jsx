@@ -12,6 +12,7 @@ function ShevchenkoNikita() {
     gameStatus,
     elapsedSeconds,
     minesRemaining,
+    explodedMine,
     revealCell,
     toggleFlag,
     restart,
@@ -29,7 +30,12 @@ function ShevchenkoNikita() {
 
           <section className={styles.gameArea}>
             <GameStatus gameStatus={gameStatus} />
-            <Board board={board} onReveal={revealCell} onFlag={toggleFlag} />
+            <Board
+              board={board}
+              explodedMine={explodedMine}
+              onReveal={revealCell}
+              onFlag={toggleFlag}
+            />
           </section>
         </div>
       </div>

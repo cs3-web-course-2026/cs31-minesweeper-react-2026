@@ -37,16 +37,20 @@
   background: #f44336;
 }
 
+.exploded {
+  background: #c62828;
+}
+
 .number1 {
   color: #00f;
 }
 
 .number2 {
-  color: #008000;
+  color: #004d00;
 }
 
 .number3 {
-  color: #f00;
+  color: #a00000;
 }
 
 .number4 {
@@ -58,7 +62,7 @@
 }
 
 .number6 {
-  color: #008080;
+  color: #005050;
 }
 
 .number7 {
@@ -66,5 +70,5 @@
 }
 
 .number8 {
-  color: #808080;
+  color: #303030;
 }
