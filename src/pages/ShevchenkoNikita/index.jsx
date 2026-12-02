@@ -19,7 +19,7 @@ function ShevchenkoNikita() {
   } = useGameState();
 
   return (
-    <main className={styles.game}>
+    <div className={styles.game}>
       <div className={styles.gameContainer}>
         <div className={styles.innerBorder}>
           <header className={styles.gameMenu}>
@@ -39,7 +39,7 @@ function ShevchenkoNikita() {
           </section>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 
