@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Cell from './Cell';
+import Timer from './Timer';
+import styles from './Board.module.css';
 import styles from './Board.module.css';
 
 const SIZE = 8;
