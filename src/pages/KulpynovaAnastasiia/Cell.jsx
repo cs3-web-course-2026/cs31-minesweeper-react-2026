@@ -12,7 +12,8 @@ function Cell({ value, isRevealed, isFlagged, onClick, onRightClick }) {
       }}
       disabled={isRevealed}
     >
-      {isFlagged ? '🚩' : isRevealed ? value : ''}
+     {isFlagged && '🚩'}
+{!isFlagged && isRevealed && value}
     </button>
   );
 }
