@@ -1,4 +1,4 @@
-import { CELL_STATE } from '../constants/game';
+import { CELL_STATE, CELL_TYPE } from '../constants/game';
 import { getNeighbourPositions } from './board';
 
 function updateCell(board, row, col, changes) {
@@ -34,7 +34,7 @@ export function revealCell(board, row, col) {
   let revealedBoard = updateCell(board, row, col, { state: CELL_STATE.OPEN });
   const revealedCell = revealedBoard[row][col];
 
-  if (revealedCell.type === 'mine' || revealedCell.neighborMines > 0) {
+  if (revealedCell.type === CELL_TYPE.MINE || revealedCell.neighborMines > 0) {
     return revealedBoard;
   }
 
@@ -48,7 +48,7 @@ export function revealCell(board, row, col) {
 export function revealAllMines(board) {
   return board.map((boardRow) =>
     boardRow.map((cell) =>
-      cell.type === 'mine' && cell.state !== CELL_STATE.FLAGGED
+      cell.type === CELL_TYPE.MINE && cell.state !== CELL_STATE.FLAGGED
         ? { ...cell, state: CELL_STATE.OPEN }
         : cell,
     ),

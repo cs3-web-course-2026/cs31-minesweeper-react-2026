@@ -1,4 +1,8 @@
-import { CELL_STATE, NEIGHBOUR_OFFSETS } from '../constants/game';
+import {
+  CELL_STATE,
+  CELL_TYPE,
+  NEIGHBOUR_OFFSETS,
+} from '../constants/game';
 
 function createSeededRandom(seed) {
   let currentSeed = seed >>> 0;
@@ -23,7 +27,7 @@ export function createBoard(rows, cols) {
     Array.from({ length: cols }, (unusedColValue, col) => ({
       row,
       col,
-      type: 'empty',
+      type: CELL_TYPE.EMPTY,
       state: CELL_STATE.CLOSED,
       neighborMines: 0,
     })),
@@ -69,14 +73,14 @@ export function placeMines(board, mineCount, safeRow, safeCol, mineSeed) {
       type: minePositions.some(
         (position) => position.row === cell.row && position.col === cell.col,
       )
-        ? 'mine'
-        : 'empty',
+        ? CELL_TYPE.MINE
+        : CELL_TYPE.EMPTY,
     })),
   );
 
   return boardWithMines.map((boardRow) =>
     boardRow.map((cell) => {
-      if (cell.type === 'mine') {
+      if (cell.type === CELL_TYPE.MINE) {
         return cell;
       }
 
@@ -86,7 +90,7 @@ export function placeMines(board, mineCount, safeRow, safeCol, mineSeed) {
         cell.col,
       ).filter(
         (position) =>
-          boardWithMines[position.row][position.col].type === 'mine',
+          boardWithMines[position.row][position.col].type === CELL_TYPE.MINE,
       ).length;
 
       return { ...cell, neighborMines };

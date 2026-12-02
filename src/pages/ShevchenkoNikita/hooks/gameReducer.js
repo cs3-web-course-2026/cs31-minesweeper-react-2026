@@ -3,6 +3,8 @@ import {
   GAME_ACTION,
   GAME_STATUS,
   MINES_COUNT,
+  CELL_STATE,
+  CELL_TYPE,
 } from '../constants/game';
 import { createBoard, placeMines } from '../utils/board';
 import { checkWinCondition, countFlags, hasPlacedMines } from '../utils/checks';
@@ -29,7 +31,7 @@ export function gameReducer(state, action) {
       }
 
       const cell = state.board[action.row][action.col];
-      if (cell.state !== 'closed') {
+      if (cell.state !== CELL_STATE.CLOSED) {
         return state;
       }
 
@@ -44,7 +46,7 @@ export function gameReducer(state, action) {
           );
       const revealedBoard = revealCell(preparedBoard, action.row, action.col);
 
-      if (revealedBoard[action.row][action.col].type === 'mine') {
+      if (revealedBoard[action.row][action.col].type === CELL_TYPE.MINE) {
         return {
           ...state,
           board: revealAllMines(revealedBoard),
@@ -73,12 +75,12 @@ export function gameReducer(state, action) {
       }
 
       const cell = state.board[action.row][action.col];
-      if (cell.state === 'open') {
+      if (cell.state === CELL_STATE.OPEN) {
         return state;
       }
 
       if (
-        cell.state !== 'flagged' &&
+        cell.state !== CELL_STATE.FLAGGED &&
         countFlags(state.board) >= state.minesCount
       ) {
         return state;
