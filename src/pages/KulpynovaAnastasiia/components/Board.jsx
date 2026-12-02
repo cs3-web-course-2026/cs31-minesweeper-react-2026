@@ -2,8 +2,8 @@
 import { useState, useEffect } from 'react';
 import Cell from './Cell';
 import Timer from './Timer';
-import GameStatus from './components/GameStatus';
-import RestartButton from './components/RestartButton';
+import GameStatus from './GameStatus';
+import RestartButton from './RestartButton';
 import styles from './Board.module.css';
 
 const SIZE = 8;
