@@ -59,7 +59,18 @@ function Board() {
   const [board, setBoard] = useState(createBoard);
   const [gameOver, setGameOver] = useState(false);
   const [won, setWon] = useState(false);
+const [seconds, setSeconds] = useState(0);
 
+useEffect(() => {
+  if (gameOver) return;
+
+  const interval = setInterval(() => {
+    setSeconds((prev) => prev + 1);
+  }, 1000);
+
+  return () => clearInterval(interval);
+}, [gameOver]);
+  
   function revealCell(row, col) {
     if (gameOver || board[row][col].revealed) return;
 
@@ -90,12 +101,14 @@ function Board() {
     setBoard(createBoard());
     setGameOver(false);
     setWon(false);
+    setSeconds(0);
   }
 
   return (
     <div>
       <h2>{gameOver ? (won ? 'You won!' : 'Game over!') : 'Minesweeper'}</h2>
-
+<Timer seconds={seconds} />
+      
       <div className={styles.board}>
         {board.map((row, rowIndex) =>
           row.map((cell, colIndex) => (
