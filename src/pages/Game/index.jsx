@@ -127,8 +127,8 @@ function Game() {
       link: 'bragina-alona',
       difficulty: 'Intermediate',
       status: 'Complete',
-     },
-     {
+    },
+    {
       id: 15,
       title: 'Зелений сапер',
       description: 'Класична гра з таймером, прапорцями та визначенням перемоги й поразки.',
@@ -156,7 +156,7 @@ function Game() {
       link: 'isaieva-anna',
       difficulty: 'Intermediate',
       status: 'Complete',
-      },
+    },
     {
       id: 16,
       title: 'Minesweeper by Ivan Hrabovyi',
@@ -214,6 +214,16 @@ function Game() {
         'React-версія Сапера: поле 10 × 10, 15 мін, рекурсивне відкриття, прапорці, таймер та керування клавіатурою і дотиком.',
       author: 'Кваст Артем',
       link: 'kvast-artem',
+      difficulty: 'Intermediate',
+      status: 'Complete',
+    },
+    {
+      id: 222,
+      title: 'Minesweeper: Minions Edition',
+      description:
+        'React Minesweeper with CSS Modules, custom hooks, custom minion icons, flood-fill reveal, flags, timer, and win/lose detection.',
+      author: 'Borysenko Kira',
+      link: 'borysenko-kira',
       difficulty: 'Intermediate',
       status: 'Complete',
     },
