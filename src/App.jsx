@@ -14,6 +14,7 @@ import HavrasPavlo from './pages/HavrasPavlo';
 import HrabovyiIvan from './pages/HrabovyiIvan';
 import BraginaAlona from './pages/BraginaAlona';
 import KorzhykAnton from './pages/KorzhykAnton';
+import KvastArtem from './pages/KvastArtem';
 import ZhydkovOleksandr from './pages/ZhydkovOleksandr';
 import KhomychenkoValeriia from './pages/KhomychenkoValeriia';
 import DubinaPetro from './pages/DubinaPetro';
@@ -39,6 +40,7 @@ function App() {
         <Route path="bragina-alona" element={<BraginaAlona />} />
         <Route path="korzhyk-anton" element={<KorzhykAnton />} />
         <Route path="umrykhina-kseniia" element={<UmrykhinaKseniia />} />
+        <Route path="kvast-artem" element={<KvastArtem />} />
         <Route path="zhydkov-oleksandr" element={<ZhydkovOleksandr />} />
         <Route path="khomychenko-valeriia" element={<KhomychenkoValeriia />} />
         <Route path="dubina-petro" element={<DubinaPetro />} />
