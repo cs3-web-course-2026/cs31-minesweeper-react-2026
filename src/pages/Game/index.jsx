@@ -196,8 +196,8 @@ function Game() {
       link: 'shevchenko-anastasiia',
       difficulty: 'Intermediate',
       status: 'Complete',
-     },
-     {
+    },
+    {
       id: 220,
       title: 'Minesweeper by Oleksandr Zhydkov',
       description:
