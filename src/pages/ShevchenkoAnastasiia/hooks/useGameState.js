@@ -14,8 +14,11 @@ import { populateBoard, createBoard } from '../utils/board';
 import { recordBestTime } from '../utils/bestTimes';
 import { checkWinCondition, countFlags, isGameOver } from '../utils/checks';
 import { toggleFlag } from '../utils/flags';
+import { createSeededRandom } from '../utils/random';
 import { revealCell } from '../utils/reveal';
 import { loadBestTimes, usePersistBestTimes } from './useBestTimes';
+
+const SEED_RANGE = 2 ** 32;
 
 function createInitialState(difficulty, bestTimes) {
   const { rows, cols, minesCount } = DIFFICULTY_CONFIG[difficulty];
@@ -43,8 +46,8 @@ function calcElapsedSeconds(startedAt, now) {
   return Math.max(Math.floor((now - startedAt) / MS_PER_SECOND), 0);
 }
 
-function handleRevealCell(state, { row, col, now }) {
-  if (
+function handleRevealCell(state, { row, col, now, seed }) {
+    if (
     isGameOver(state.status) ||
     state.board[row][col].state !== CELL_STATE.CLOSED
   ) {
@@ -53,7 +56,13 @@ function handleRevealCell(state, { row, col, now }) {
 
   const isFirstReveal = state.status === GAME_STATUS.IDLE;
   const preparedBoard = isFirstReveal
-    ? populateBoard(state.board, state.minesCount, row, col)
+    ? populateBoard(
+        state.board,
+        state.minesCount,
+        row,
+        col,
+        createSeededRandom(seed),
+      )
     : state.board;
   const revealedBoard = revealCell(preparedBoard, row, col);
 
@@ -130,7 +139,13 @@ export function useGameState() {
 
   const openCell = useCallback(
     (row, col) =>
-      dispatch({ type: GAME_ACTION.REVEAL_CELL, row, col, now: Date.now() }),
+      dispatch({
+        type: GAME_ACTION.REVEAL_CELL,
+        row,
+        col,
+        now: Date.now(),
+        seed: Math.floor(Math.random() * SEED_RANGE),
+      }),
     [],
   );
   const toggleCellFlag = useCallback(
