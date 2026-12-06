@@ -40,9 +40,7 @@ function resolveStatus(board, row, col) {
 }
 
 function calcElapsedSeconds(startedAt, now) {
-  const seconds = Math.floor((now - startedAt) / MS_PER_SECOND);
-
-  return Math.min(Math.max(seconds, 0), MAX_TIMER_SECONDS);
+  return Math.max(Math.floor((now - startedAt) / MS_PER_SECOND), 0);
 }
 
 function handleRevealCell(state, { row, col, now }) {
@@ -62,12 +60,13 @@ function handleRevealCell(state, { row, col, now }) {
   const status = resolveStatus(revealedBoard, row, col);
   const startedAt = isFirstReveal ? now : state.startedAt;
   const isFinished = status !== GAME_STATUS.PLAYING;
+  const completionSeconds = isFinished ? calcElapsedSeconds(startedAt, now) : 0;
   const elapsedSeconds = isFinished
-    ? calcElapsedSeconds(startedAt, now)
+    ? Math.min(completionSeconds, MAX_TIMER_SECONDS)
     : state.elapsedSeconds;
   const bestTimes =
     status === GAME_STATUS.WON
-      ? recordBestTime(state.bestTimes, state.difficulty, elapsedSeconds)
+      ? recordBestTime(state.bestTimes, state.difficulty, completionSeconds)
       : state.bestTimes;
 
   return {
