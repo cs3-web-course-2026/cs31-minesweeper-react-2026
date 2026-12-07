@@ -1,0 +1,31 @@
+.resetBtn {
+  width: 40px;
+  height: 40px;
+  font-size: 1.35rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #c0c0c0;
+  cursor: pointer;
+  border-top: 3px solid #fff;
+  border-left: 3px solid #fff;
+  border-right: 3px solid #808080;
+  border-bottom: 3px solid #808080;
+}
+
+.resetBtn:active {
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+  transform: translate(1px, 1px);
+}
+
+@media (width <= 480px) {
+  .resetBtn {
+    width: 34px;
+    height: 34px;
+    font-size: 1.15rem;
+    border-width: 2px;
+  }
+}

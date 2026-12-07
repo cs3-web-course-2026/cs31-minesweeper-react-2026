@@ -1,0 +1,20 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  background-color: #c0c0c0;
+  border-top: 3px solid #808080;
+  border-left: 3px solid #808080;
+  border-right: 3px solid #fff;
+  border-bottom: 3px solid #fff;
+}
+
+@media (width <= 480px) {
+  .header {
+    padding: 6px 8px;
+    margin-bottom: 8px;
+    border-width: 2px;
+  }
+}

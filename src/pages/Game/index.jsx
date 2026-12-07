@@ -229,8 +229,18 @@ function Game() {
     difficulty: 'Intermediate',
     status: 'Complete',
   },
+  {
+    id: 223,
+    title: 'Minesweeper by Tetiana Kolkova',
+    description:
+      'A React and Redux Toolkit implementation of classic Minesweeper with CSS Modules, recursive reveal, flagging, timer, and win/lose detection.',
+    author: 'Kolkova Tetiana',
+    link: 'kolkova-tetiana',
+    difficulty: 'Intermediate',
+    status: 'Complete',
+  },
 ];
-  ];
+
 
   return (
     <div className={styles.gameContainer}>
