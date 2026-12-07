@@ -1,0 +1,42 @@
+.game {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.gameContainer {
+  width: min(90vw, 800px);
+  background: #c0c0c0;
+  border: 6px solid;
+  border-color: white #808080 #808080 white;
+}
+
+.innerBorder {
+  border: 10px solid #b4afaf;
+}
+
+.gameMenu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100px;
+  padding: 0 10px;
+  border: 6px solid;
+  border-color: #808080 white white #808080;
+}
+
+.gameArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (width <= 480px) {
+  .game {
+    padding: 0.5rem;
+  }
+
+  .gameMenu {
+    height: 82px;
+  }
+}
