@@ -1,0 +1,9 @@
+.statusBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: var(--bevel-width) solid;
+  border-color: var(--bevel-sunken);
+}
