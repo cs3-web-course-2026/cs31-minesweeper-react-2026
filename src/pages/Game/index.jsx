@@ -92,7 +92,8 @@ function Game() {
     {
       id: 5,
       title: 'Сапер',
-      description: 'Класична гра з таймером, прапорцями та визначенням перемоги й поразки.',
+      description:
+        'Класична гра з таймером, прапорцями та визначенням перемоги й поразки.',
       author: 'Kharyna Serhii',
       link: 'kharyna-serhii',
       difficulty: 'Beginner',
@@ -127,11 +128,12 @@ function Game() {
       link: 'bragina-alona',
       difficulty: 'Intermediate',
       status: 'Complete',
-     },
-     {
+    },
+    {
       id: 15,
       title: 'Зелений сапер',
-      description: 'Класична гра з таймером, прапорцями та визначенням перемоги й поразки.',
+      description:
+        'Класична гра з таймером, прапорцями та визначенням перемоги й поразки.',
       author: 'Vasylchenko Alina',
       link: 'vasylchenko-alina',
       difficulty: 'Beginner',
@@ -156,7 +158,7 @@ function Game() {
       link: 'isaieva-anna',
       difficulty: 'Intermediate',
       status: 'Complete',
-      },
+    },
     {
       id: 16,
       title: 'Minesweeper by Ivan Hrabovyi',
@@ -188,6 +190,46 @@ function Game() {
       status: 'Complete',
     },
     {
+      id: 220,
+      title: 'Minesweeper by Oleksandr Zhydkov',
+      description:
+        'React Minesweeper with CSS Modules, a custom useMinesweeper hook, flood-fill reveal, flags, timer, and win/lose detection.',
+      author: 'Zhydkov Oleksandr',
+      link: 'zhydkov-oleksandr',
+      difficulty: 'Intermediate',
+      status: 'Complete',
+    },
+    {
+      id: 221,
+      title: 'Classic Minesweeper by Petro Dubina',
+      description:
+        'A React implementation of classic Minesweeper with a timer, flags, and recursive cell reveal.',
+      author: 'Petro Dubina',
+      link: 'dubina-petro',
+      difficulty: 'Intermediate',
+      status: 'Complete',
+    },
+    {
+    id: 119,
+    title: 'Сапер - Кваст Артем',
+    description:
+      'React-версія Сапера: поле 10 × 10, 15 мін, рекурсивне відкриття, прапорці, таймер та керування клавіатурою і дотиком.',
+    author: 'Кваст Артем',
+    link: 'kvast-artem',
+    difficulty: 'Intermediate',
+    status: 'Complete',
+  },
+  {
+    id: 222,
+    title: 'Classic Minesweeper by Nikita Shevchenko',
+    description:
+      'A React migration of the classic 16×16 Minesweeper game with 40 mines, flood-fill reveal, flags, timer, and win/loss detection.',
+    author: 'Shevchenko Nikita',
+    link: 'shevchenko-nikita',
+    difficulty: 'Intermediate',
+    status: 'Complete',
+  },
+    {
       id: 20,
       title: 'Minesweeper by Oleksandr Miroshnichenko',
       description:
@@ -196,7 +238,7 @@ function Game() {
       link: 'miroshnichenko-oleksandr',
       difficulty: 'Intermediate',
       status: 'Complete',
-},
+    },
   ];
 
   return (
