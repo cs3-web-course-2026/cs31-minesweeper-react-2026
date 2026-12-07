@@ -11,8 +11,8 @@
 .gameContainer {
   background-color: #c0c0c0;
   padding: 12px;
-  border-top: 4px solid #ffffff;
-  border-left: 4px solid #ffffff;
+  border-top: 4px solid #fff;
+  border-left: 4px solid #fff;
   border-right: 4px solid #808080;
   border-bottom: 4px solid #808080;
   box-shadow: 0 12px 28px rgb(0 0 0 / 40%);

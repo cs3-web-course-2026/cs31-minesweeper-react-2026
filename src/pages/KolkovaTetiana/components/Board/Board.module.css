@@ -6,8 +6,8 @@
   grid-template-rows: repeat(var(--rows), var(--cell-size));
   border-top: 3px solid #808080;
   border-left: 3px solid #808080;
-  border-right: 3px solid #ffffff;
-  border-bottom: 3px solid #ffffff;
+  border-right: 3px solid #fff;
+  border-bottom: 3px solid #fff;
 }
 
 @media (width <= 480px) {

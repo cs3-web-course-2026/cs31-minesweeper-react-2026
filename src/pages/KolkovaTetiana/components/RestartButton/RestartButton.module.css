@@ -7,8 +7,8 @@
   align-items: center;
   background-color: #c0c0c0;
   cursor: pointer;
-  border-top: 3px solid #ffffff;
-  border-left: 3px solid #ffffff;
+  border-top: 3px solid #fff;
+  border-left: 3px solid #fff;
   border-right: 3px solid #808080;
   border-bottom: 3px solid #808080;
 }
@@ -16,8 +16,8 @@
 .resetBtn:active {
   border-top: 2px solid #808080;
   border-left: 2px solid #808080;
-  border-right: 1px solid #ffffff;
-  border-bottom: 1px solid #ffffff;
+  border-right: 1px solid #fff;
+  border-bottom: 1px solid #fff;
   transform: translate(1px, 1px);
 }
 

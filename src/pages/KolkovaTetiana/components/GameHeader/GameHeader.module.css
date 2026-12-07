@@ -7,8 +7,8 @@
   background-color: #c0c0c0;
   border-top: 3px solid #808080;
   border-left: 3px solid #808080;
-  border-right: 3px solid #ffffff;
-  border-bottom: 3px solid #ffffff;
+  border-right: 3px solid #fff;
+  border-bottom: 3px solid #fff;
 }
 
 @media (width <= 480px) {
