@@ -1,4 +1,4 @@
-import { useSelector } from '../../store/store';
+import { useSelector } from '../../store/storeContext';
 import { selectGameStatus, selectGameTime } from '../../store/minesweeperSlice';
 import styles from './GameStatus.module.css';
 

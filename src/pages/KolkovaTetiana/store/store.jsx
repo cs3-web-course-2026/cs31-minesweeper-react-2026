@@ -1,8 +1,6 @@
-import { createContext, useContext, useReducer } from 'react';
+import { useReducer } from 'react';
 import { createInitialState, minesweeperReducer } from './minesweeperSlice';
-
-const StateContext = createContext(null);
-const DispatchContext = createContext(null);
+import { StateContext, DispatchContext } from './storeContext';
 
 export function MinesweeperProvider({ children }) {
   const [state, dispatch] = useReducer(
@@ -18,13 +16,4 @@ export function MinesweeperProvider({ children }) {
       </DispatchContext.Provider>
     </StateContext.Provider>
   );
-}
-
-export function useSelector(selector) {
-  const state = useContext(StateContext);
-  return selector(state);
-}
-
-export function useDispatch() {
-  return useContext(DispatchContext);
 }

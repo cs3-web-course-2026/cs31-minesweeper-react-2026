@@ -1,4 +1,4 @@
-import { useSelector, useDispatch } from '../../store/store';
+import { useSelector, useDispatch } from '../../store/storeContext';
 import { selectGameStatus, restartGame } from '../../store/minesweeperSlice';
 import styles from './RestartButton.module.css';
 

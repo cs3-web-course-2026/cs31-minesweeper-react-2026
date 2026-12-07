@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useSelector, useDispatch } from '../../store/store';
+import { useSelector, useDispatch } from '../../store/storeContext';
 import {
   selectGameTime,
   selectIsTimerRunning,

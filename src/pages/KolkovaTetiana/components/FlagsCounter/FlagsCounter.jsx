@@ -1,4 +1,4 @@
-import { useSelector } from '../../store/store';
+import { useSelector } from '../../store/storeContext';
 import { selectRemainingFlags } from '../../store/minesweeperSlice';
 import styles from './FlagsCounter.module.css';
 

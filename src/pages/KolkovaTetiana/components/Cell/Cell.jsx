@@ -1,4 +1,4 @@
-import { useSelector, useDispatch } from '../../store/store';
+import { useSelector, useDispatch } from '../../store/storeContext';
 import {
   selectCell,
   selectGameStatus,
