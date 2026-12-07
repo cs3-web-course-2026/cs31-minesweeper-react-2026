@@ -1,4 +1,4 @@
-import { useSelector } from 'react-redux';
+import { useSelector } from '../../store/store';
 import { selectGameStatus, selectGameTime } from '../../store/minesweeperSlice';
 import styles from './GameStatus.module.css';
 

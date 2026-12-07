@@ -1,4 +1,3 @@
-import { createSlice } from '@reduxjs/toolkit';
 import {
   GAME_CONFIG,
   generateField,
@@ -7,7 +6,7 @@ import {
   checkWinCondition,
 } from '../utils/gameLogic';
 
-const createInitialState = () => ({
+export const createInitialState = () => ({
   board: generateField(GAME_CONFIG.rows, GAME_CONFIG.cols, GAME_CONFIG.minesCount),
   status: 'process', // 'process' | 'win' | 'lose'
   gameTime: 0,
@@ -16,81 +15,94 @@ const createInitialState = () => ({
   minesCount: GAME_CONFIG.minesCount,
 });
 
-const minesweeperSlice = createSlice({
-  name: 'minesweeper',
-  initialState: createInitialState(),
-  reducers: {
-    restartGame: () => createInitialState(),
+function cloneBoard(board) {
+  return board.map((row) => row.map((cell) => ({ ...cell })));
+}
 
-    tickTimer: (state) => {
-      if (state.isTimerRunning && state.status === 'process') {
-        state.gameTime += 1;
-      }
-    },
+export const restartGame = () => ({ type: 'RESTART_GAME' });
+export const tickTimer = () => ({ type: 'TICK_TIMER' });
+export const openCell = (payload) => ({ type: 'OPEN_CELL', payload });
+export const toggleFlag = (payload) => ({ type: 'TOGGLE_FLAG', payload });
 
-    openCell: (state, action) => {
+export function minesweeperReducer(state, action) {
+  switch (action.type) {
+    case 'RESTART_GAME':
+      return createInitialState();
+
+    case 'TICK_TIMER':
+      if (!state.isTimerRunning || state.status !== 'process') return state;
+      return { ...state, gameTime: state.gameTime + 1 };
+
+    case 'OPEN_CELL': {
       const { row, col } = action.payload;
-      if (state.status !== 'process') return;
+      if (state.status !== 'process') return state;
 
       const cell = state.board[row][col];
-      if (cell.state === 'opened' || cell.state === 'flagged') return;
+      if (cell.state === 'opened' || cell.state === 'flagged') return state;
 
-      if (!state.isTimerRunning) {
-        state.isTimerRunning = true;
-      }
+      const nextBoard = cloneBoard(state.board);
 
       if (cell.type === 'mine') {
-        cell.state = 'opened';
-        revealAllMines(state.board);
-        state.explodedCell = { row, col };
-        state.status = 'lose';
-        state.isTimerRunning = false;
-        return;
+        nextBoard[row][col].state = 'opened';
+        revealAllMines(nextBoard);
+        return {
+          ...state,
+          board: nextBoard,
+          explodedCell: { row, col },
+          status: 'lose',
+          isTimerRunning: false,
+        };
       }
 
-      revealEmptyCells(state.board, row, col);
+      revealEmptyCells(nextBoard, row, col);
+      const isWin = checkWinCondition(nextBoard);
 
-      if (checkWinCondition(state.board)) {
-        state.status = 'win';
-        state.isTimerRunning = false;
-      }
-    },
+      return {
+        ...state,
+        board: nextBoard,
+        status: isWin ? 'win' : 'process',
+        isTimerRunning: !isWin,
+      };
+    }
 
-    toggleFlag: (state, action) => {
+    case 'TOGGLE_FLAG': {
       const { row, col } = action.payload;
-      if (state.status !== 'process') return;
+      if (state.status !== 'process') return state;
 
       const cell = state.board[row][col];
-      if (cell.state === 'opened') return;
+      if (cell.state === 'opened') return state;
 
-      if (!state.isTimerRunning) {
-        state.isTimerRunning = true;
-      }
+      const nextBoard = cloneBoard(state.board);
+      nextBoard[row][col].state =
+        cell.state === 'closed' ? 'flagged' : 'closed';
 
-      cell.state = cell.state === 'closed' ? 'flagged' : 'closed';
-    },
-  },
-});
+      return {
+        ...state,
+        board: nextBoard,
+        isTimerRunning: true,
+      };
+    }
 
-export const { restartGame, tickTimer, openCell, toggleFlag } = minesweeperSlice.actions;
+    default:
+      return state;
+  }
+}
 
-export const selectGameStatus = (state) => state.minesweeper.status;
-export const selectGameTime = (state) => state.minesweeper.gameTime;
-export const selectIsTimerRunning = (state) => state.minesweeper.isTimerRunning;
+// Селекторы
+export const selectGameStatus = (state) => state.status;
+export const selectGameTime = (state) => state.gameTime;
+export const selectIsTimerRunning = (state) => state.isTimerRunning;
 export const selectBoardDimensions = (state) => ({
-  rows: state.minesweeper.board.length,
-  cols: state.minesweeper.board[0]?.length || 0,
+  rows: state.board.length,
+  cols: state.board[0]?.length || 0,
 });
-export const selectCell = (row, col) => (state) => state.minesweeper.board[row][col];
+export const selectCell = (row, col) => (state) => state.board[row][col];
 export const selectIsCellExploded = (row, col) => (state) =>
-  state.minesweeper.explodedCell?.row === row &&
-  state.minesweeper.explodedCell?.col === col;
+  state.explodedCell?.row === row && state.explodedCell?.col === col;
 export const selectRemainingFlags = (state) => {
-  const flaggedCount = state.minesweeper.board.reduce(
+  const flaggedCount = state.board.reduce(
     (sum, row) => sum + row.filter((cell) => cell.state === 'flagged').length,
     0
   );
-  return state.minesweeper.minesCount - flaggedCount;
+  return state.minesCount - flaggedCount;
 };
-
-export default minesweeperSlice.reducer;

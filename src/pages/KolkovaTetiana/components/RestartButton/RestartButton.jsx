@@ -1,4 +1,4 @@
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector, useDispatch } from '../../store/store';
 import { selectGameStatus, restartGame } from '../../store/minesweeperSlice';
 import styles from './RestartButton.module.css';
 

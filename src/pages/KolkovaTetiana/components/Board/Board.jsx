@@ -1,4 +1,4 @@
-import { useSelector } from 'react-redux';
+import { useSelector } from '../../store/store';
 import { selectBoardDimensions } from '../../store/minesweeperSlice';
 import { Cell } from '../Cell/Cell';
 import styles from './Board.module.css';

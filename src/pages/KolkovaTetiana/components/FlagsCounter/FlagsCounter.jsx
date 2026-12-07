@@ -1,4 +1,4 @@
-import { useSelector } from 'react-redux';
+import { useSelector } from '../../store/store';
 import { selectRemainingFlags } from '../../store/minesweeperSlice';
 import styles from './FlagsCounter.module.css';
 
