@@ -18,6 +18,13 @@ export function Cell({ row, col }) {
     dispatch(openCell({ row, col }));
   };
 
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      dispatch(openCell({ row, col }));
+    }
+  };
+
   const handleContextMenu = (event) => {
     event.preventDefault();
     dispatch(toggleFlag({ row, col }));
@@ -50,8 +57,11 @@ export function Cell({ row, col }) {
 
   return (
     <div
+      role="button"
+      tabIndex={0}
       className={cellClass}
       onClick={handleClick}
+      onKeyDown={handleKeyDown}
       onContextMenu={handleContextMenu}
     >
       {content}
