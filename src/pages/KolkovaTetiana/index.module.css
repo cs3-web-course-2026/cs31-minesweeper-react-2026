@@ -1,0 +1,31 @@
+.pageWrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #2c3e50;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.gameContainer {
+  background-color: #c0c0c0;
+  padding: 12px;
+  border-top: 4px solid #ffffff;
+  border-left: 4px solid #ffffff;
+  border-right: 4px solid #808080;
+  border-bottom: 4px solid #808080;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 40%);
+  user-select: none;
+}
+
+@media (width <= 480px) {
+  .pageWrapper {
+    padding: 8px;
+  }
+
+  .gameContainer {
+    padding: 8px;
+    border-width: 3px;
+  }
+}

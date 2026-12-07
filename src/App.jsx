@@ -18,6 +18,7 @@ import KvastArtem from './pages/KvastArtem';
 import ZhydkovOleksandr from './pages/ZhydkovOleksandr';
 import DubinaPetro from './pages/DubinaPetro';
 import ShevchenkoNikita from './pages/ShevchenkoNikita';
+import KolkovaTetiana from './pages/KolkovaTetiana';
 
 function App() {
   return (
@@ -44,6 +45,7 @@ function App() {
         <Route path="zhydkov-oleksandr" element={<ZhydkovOleksandr />} />
         <Route path="dubina-petro" element={<DubinaPetro />} />
         <Route path="shevchenko-nikita" element={<ShevchenkoNikita />} />
+        <Route path="kolkova-tetiana" element={<KolkovaTetiana />} />
       </Route>
     </Routes>
   );

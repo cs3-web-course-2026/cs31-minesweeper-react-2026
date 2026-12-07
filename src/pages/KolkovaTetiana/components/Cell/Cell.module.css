@@ -1,0 +1,70 @@
+.cell {
+  width: var(--cell-size, 34px);
+  height: var(--cell-size, 34px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 800;
+  font-size: clamp(0.9rem, 3.2vw, 1.15rem);
+}
+
+.closed,
+.flag {
+  background-color: #c0c0c0;
+  border-top: 3px solid #ffffff;
+  border-left: 3px solid #ffffff;
+  border-right: 3px solid #808080;
+  border-bottom: 3px solid #808080;
+  cursor: pointer;
+}
+
+.closed:hover {
+  background-color: #cacaca;
+}
+
+.flagWrong {
+  position: relative;
+  background-color: #ffd6d6;
+  border: 1px solid #808080;
+}
+
+.flagWrong::after {
+  content: '✕';
+  position: absolute;
+  color: #d00000;
+  font-size: 1.3em;
+  font-weight: 900;
+}
+
+.open,
+.mine {
+  background-color: #d9d9d9;
+  border: 1px solid #a0a0a0;
+}
+
+.mineExploded {
+  background-color: #ff3b30;
+  border: 1px solid #a0a0a0;
+}
+
+.val1 { color: #0000ff; }
+.val2 { color: #008000; }
+.val3 { color: #ff0000; }
+.val4 { color: #000080; }
+.val5 { color: #800000; }
+.val6 { color: #008080; }
+.val7 { color: #000000; }
+.val8 { color: #808080; }
+
+@media (width <= 480px) {
+  .closed,
+  .flag {
+    border-width: 2px;
+  }
+}
+
+@media (width <= 350px) {
+  .cell {
+    font-size: 0.85rem;
+  }
+}
