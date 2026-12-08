@@ -8,13 +8,17 @@ import {
   GAME_ACTION,
   GAME_STATUS,
   MAX_TIMER_SECONDS,
+  MS_PER_SECOND,
 } from '../constants/game';
 import { populateBoard, createBoard } from '../utils/board';
 import { recordBestTime } from '../utils/bestTimes';
 import { checkWinCondition, countFlags, isGameOver } from '../utils/checks';
 import { toggleFlag } from '../utils/flags';
+import { createSeededRandom } from '../utils/random';
 import { revealCell } from '../utils/reveal';
 import { loadBestTimes, usePersistBestTimes } from './useBestTimes';
+
+const SEED_RANGE = 2 ** 32;
 
 function createInitialState(difficulty, bestTimes) {
   const { rows, cols, minesCount } = DIFFICULTY_CONFIG[difficulty];
@@ -24,6 +28,7 @@ function createInitialState(difficulty, bestTimes) {
     minesCount,
     board: createBoard(rows, cols),
     status: GAME_STATUS.IDLE,
+    startedAt: null,
     elapsedSeconds: 0,
     bestTimes,
   };
@@ -37,27 +42,50 @@ function resolveStatus(board, row, col) {
   return checkWinCondition(board) ? GAME_STATUS.WON : GAME_STATUS.PLAYING;
 }
 
-function handleRevealCell(state, { row, col }) {
-  if (
+function calcElapsedSeconds(startedAt, now) {
+  return Math.max(Math.floor((now - startedAt) / MS_PER_SECOND), 0);
+}
+
+function handleRevealCell(state, { row, col, now, seed }) {
+    if (
     isGameOver(state.status) ||
     state.board[row][col].state !== CELL_STATE.CLOSED
   ) {
     return state;
   }
 
-  const preparedBoard =
-    state.status === GAME_STATUS.IDLE
-      ? populateBoard(state.board, state.minesCount, row, col)
-      : state.board;
+  const isFirstReveal = state.status === GAME_STATUS.IDLE;
+  const preparedBoard = isFirstReveal
+    ? populateBoard(
+        state.board,
+        state.minesCount,
+        row,
+        col,
+        createSeededRandom(seed),
+      )
+    : state.board;
   const revealedBoard = revealCell(preparedBoard, row, col);
 
   const status = resolveStatus(revealedBoard, row, col);
+  const startedAt = isFirstReveal ? now : state.startedAt;
+  const isFinished = status !== GAME_STATUS.PLAYING;
+  const completionSeconds = isFinished ? calcElapsedSeconds(startedAt, now) : 0;
+  const elapsedSeconds = isFinished
+    ? Math.min(completionSeconds, MAX_TIMER_SECONDS)
+    : state.elapsedSeconds;
   const bestTimes =
     status === GAME_STATUS.WON
-      ? recordBestTime(state.bestTimes, state.difficulty, state.elapsedSeconds)
+      ? recordBestTime(state.bestTimes, state.difficulty, completionSeconds)
       : state.bestTimes;
 
-  return { ...state, board: revealedBoard, status, bestTimes };
+  return {
+    ...state,
+    board: revealedBoard,
+    status,
+    startedAt,
+    elapsedSeconds,
+    bestTimes,
+  };
 }
 
 function handleToggleFlag(state, { row, col }) {
@@ -110,7 +138,14 @@ export function useGameState() {
   usePersistBestTimes(state.bestTimes);
 
   const openCell = useCallback(
-    (row, col) => dispatch({ type: GAME_ACTION.REVEAL_CELL, row, col }),
+    (row, col) =>
+      dispatch({
+        type: GAME_ACTION.REVEAL_CELL,
+        row,
+        col,
+        now: Date.now(),
+        seed: Math.floor(Math.random() * SEED_RANGE),
+      }),
     [],
   );
   const toggleCellFlag = useCallback(
