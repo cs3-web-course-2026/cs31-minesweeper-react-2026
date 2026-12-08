@@ -239,7 +239,6 @@ function Game() {
     difficulty: 'Intermediate',
     status: 'Complete',
   },
-];
   ];
 
   return (
