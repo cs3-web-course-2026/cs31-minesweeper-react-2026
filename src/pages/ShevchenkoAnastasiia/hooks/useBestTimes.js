@@ -1,13 +1,39 @@
 import { useEffect } from 'react';
 
-import { BEST_TIMES_STORAGE_KEY } from '../constants/game';
+import { BEST_TIMES_STORAGE_KEY, DIFFICULTY_CONFIG } from '../constants/game';
+
+function normalizeBestTimes(value) {
+  if (!value || typeof value !== 'object') {
+    return {};
+  }
+
+  return Object.keys(DIFFICULTY_CONFIG).reduce((result, difficulty) => {
+    const seconds = value[difficulty];
+
+    return Number.isFinite(seconds) && seconds >= 0
+      ? { ...result, [difficulty]: seconds }
+      : result;
+  }, {});
+}
+
+function mergeBestTimes(storedTimes, currentTimes) {
+  return Object.keys(DIFFICULTY_CONFIG).reduce((result, difficulty) => {
+    const candidates = [
+      storedTimes[difficulty],
+      currentTimes[difficulty],
+    ].filter(Number.isFinite);
+
+    return candidates.length > 0
+      ? { ...result, [difficulty]: Math.min(...candidates) }
+      : result;
+  }, {});
+}
 
 export function loadBestTimes() {
   try {
     const storedValue = localStorage.getItem(BEST_TIMES_STORAGE_KEY);
-    const bestTimes = storedValue ? JSON.parse(storedValue) : {};
 
-    return bestTimes && typeof bestTimes === 'object' ? bestTimes : {};
+    return normalizeBestTimes(storedValue ? JSON.parse(storedValue) : {});
   } catch {
     return {};
   }
@@ -16,7 +42,12 @@ export function loadBestTimes() {
 export function usePersistBestTimes(bestTimes) {
   useEffect(() => {
     try {
-      localStorage.setItem(BEST_TIMES_STORAGE_KEY, JSON.stringify(bestTimes));
+      const mergedTimes = mergeBestTimes(
+        loadBestTimes(),
+        normalizeBestTimes(bestTimes),
+      );
+
+      localStorage.setItem(BEST_TIMES_STORAGE_KEY, JSON.stringify(mergedTimes));
     } catch {
       return;
     }

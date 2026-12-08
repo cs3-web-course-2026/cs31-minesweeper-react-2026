@@ -16,6 +16,7 @@ function Game() {
     board,
     status,
     difficulty,
+    startedAt,
     elapsedSeconds,
     flagsLeft,
     bestTime,
@@ -28,7 +29,7 @@ function Game() {
 
   const [isFlagMode, setIsFlagMode] = useState(false);
 
-  useTimer(status === GAME_STATUS.PLAYING, updateElapsed);
+  useTimer(status === GAME_STATUS.PLAYING, startedAt, updateElapsed);
 
   const handleCellSelect = isFlagMode ? toggleCellFlag : openCell;
   const handleFlagModeToggle = () => setIsFlagMode((isActive) => !isActive);
@@ -39,6 +40,8 @@ function Game() {
       lang="uk"
       aria-labelledby="minesweeper-title"
     >
+      <title>Сапер · Шевченко Анастасія</title>
+
       <h1 id="minesweeper-title" className={styles.title}>
         Сапер
       </h1>
