@@ -1,0 +1,27 @@
+.restartButton {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  align-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+  background-color: var(--panel-color);
+  border: var(--bevel-width) solid;
+  border-color: var(--bevel-raised);
+  border-radius: 0;
+  transition: none;
+}
+
+/* global.css `button:hover` outranks a single class, so restate the look here. */
+.restartButton:hover {
+  background-color: var(--panel-color);
+  border-color: var(--bevel-raised);
+  transform: none;
+}
+
+.restartButton:active {
+  border-color: var(--bevel-sunken);
+}

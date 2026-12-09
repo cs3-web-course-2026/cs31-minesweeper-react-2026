@@ -229,7 +229,16 @@ function Game() {
     difficulty: 'Intermediate',
     status: 'Complete',
   },
-];
+    {
+      id: 20,
+      title: 'Minesweeper by Oleksandr Miroshnichenko',
+      description:
+        'React port of my lab 2 game: retro look, flood-fill reveal, flags (right-click or F), timer, win/lose detection.',
+      author: 'Oleksandr Miroshnichenko',
+      link: 'miroshnichenko-oleksandr',
+      difficulty: 'Intermediate',
+      status: 'Complete',
+    },
   ];
 
   return (

@@ -1,0 +1,82 @@
+.cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--cell-font-size);
+  font-weight: 700;
+  line-height: 1;
+  background-color: var(--cell-background);
+  border: var(--cell-border-width) solid;
+  border-color: var(--cell-border-color);
+  border-radius: 0;
+  cursor: var(--cell-cursor);
+  transition: none;
+  user-select: none;
+}
+
+/* global.css `button:hover` outranks a single class, so restate the look here. */
+.cell:hover {
+  background-color: var(--cell-background);
+  border-color: var(--cell-border-color);
+  transform: none;
+}
+
+.closed,
+.flagged {
+  --cell-background: var(--panel-color);
+  --cell-border-width: var(--bevel-width);
+  --cell-border-color: var(--bevel-raised);
+  --cell-cursor: pointer;
+}
+
+.closed:hover {
+  --cell-background: var(--cell-hover-color);
+}
+
+.opened,
+.exploded {
+  --cell-background: var(--cell-opened-color);
+  --cell-border-width: 0.0625rem;
+  --cell-border-color: var(--bevel-dark);
+  --cell-cursor: default;
+}
+
+.exploded {
+  --cell-background: var(--cell-exploded-color);
+}
+
+.number1 {
+  color: #00f;
+}
+
+.number2 {
+  color: #008000;
+}
+
+.number3 {
+  color: #f00;
+}
+
+.number4 {
+  color: #000080;
+}
+
+.number5 {
+  color: #800000;
+}
+
+.number6 {
+  color: #008080;
+}
+
+.number7 {
+  color: #000;
+}
+
+.number8 {
+  color: #808080;
+}

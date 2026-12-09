@@ -1,0 +1,43 @@
+.page {
+  display: flex;
+  justify-content: center;
+}
+
+/* Design tokens shared by every component of the game through inheritance. */
+.game {
+  --cell-size: clamp(1.5rem, 8vw, 2.5rem);
+  --cell-font-size: clamp(0.9rem, 4vw, 1.25rem);
+  --counter-font-size: clamp(1rem, 4vw, 1.5rem);
+  --bevel-width: 0.1875rem;
+  --bevel-light: #fff;
+  --bevel-dark: #7b7b7b;
+  --bevel-raised: var(--bevel-light) var(--bevel-dark) var(--bevel-dark)
+    var(--bevel-light);
+  --bevel-sunken: var(--bevel-dark) var(--bevel-light) var(--bevel-light)
+    var(--bevel-dark);
+  --panel-color: #c0c0c0;
+  --cell-hover-color: #cacaca;
+  --cell-opened-color: #d8d8d8;
+  --cell-exploded-color: #e53935;
+  --counter-background: #111;
+  --counter-color: #ff1744;
+  --message-color: #111;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min-content;
+  max-width: 100%;
+  padding: 0.75rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--panel-color);
+  border: var(--bevel-width) solid;
+  border-color: var(--bevel-raised);
+}
+
+.boardWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}

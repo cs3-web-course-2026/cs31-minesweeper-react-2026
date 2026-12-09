@@ -1,0 +1,6 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--board-columns), var(--cell-size));
+  border: var(--bevel-width) solid;
+  border-color: var(--bevel-sunken);
+}
