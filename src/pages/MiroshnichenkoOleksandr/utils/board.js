@@ -20,11 +20,11 @@ function countNeighborMines(board, row, col) {
   ).length;
 }
 
-function pickMinePositions(cellsCount, mineCount) {
+function pickMinePositions(cellsCount, mineCount, getRandomNumber) {
   const minePositions = new Set();
 
   while (minePositions.size < mineCount) {
-    minePositions.add(Math.floor(Math.random() * cellsCount));
+    minePositions.add(Math.floor(getRandomNumber() * cellsCount));
   }
 
   return minePositions;
@@ -34,8 +34,13 @@ function createCell(type) {
   return { type, neighborMines: 0, state: CELL_STATE.CLOSED };
 }
 
-export function createBoard({ rows, cols, mineCount }) {
-  const minePositions = pickMinePositions(rows * cols, mineCount);
+// getRandomNumber returns a number in [0, 1), like Math.random.
+export function createBoard({ rows, cols, mineCount }, getRandomNumber) {
+  const minePositions = pickMinePositions(
+    rows * cols,
+    mineCount,
+    getRandomNumber,
+  );
   const boardWithMines = Array.from({ length: rows }, (_unusedRow, row) =>
     Array.from({ length: cols }, (_unusedCol, col) =>
       createCell(

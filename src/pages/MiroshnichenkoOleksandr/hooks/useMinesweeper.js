@@ -6,8 +6,12 @@ import { getFlagsLeft } from '../utils/checks';
 import { createInitialState, gameReducer } from './gameReducer';
 import { useTimer } from './useTimer';
 
+function createRandomBoard() {
+  return createBoard(GAME_CONFIG, Math.random);
+}
+
 function createNewGame() {
-  return createInitialState(createBoard(GAME_CONFIG));
+  return createInitialState(createRandomBoard());
 }
 
 export function useMinesweeper() {
@@ -24,7 +28,7 @@ export function useMinesweeper() {
 
   // The new board is built here, not in the reducer, so the reducer stays pure.
   const restartGame = useCallback(() => {
-    dispatch({ type: GAME_ACTION.RESTART, board: createBoard(GAME_CONFIG) });
+    dispatch({ type: GAME_ACTION.RESTART, board: createRandomBoard() });
   }, []);
 
   const tick = useCallback(() => {
