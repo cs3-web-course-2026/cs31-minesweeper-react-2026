@@ -29,6 +29,12 @@ function mergeBestTimes(storedTimes, currentTimes) {
   }, {});
 }
 
+function isSameBestTimes(first, second) {
+  return Object.keys(DIFFICULTY_CONFIG).every(
+    (difficulty) => first[difficulty] === second[difficulty],
+  );
+}
+
 export function loadBestTimes() {
   try {
     const storedValue = localStorage.getItem(BEST_TIMES_STORAGE_KEY);
@@ -39,7 +45,7 @@ export function loadBestTimes() {
   }
 }
 
-export function usePersistBestTimes(bestTimes) {
+export function usePersistBestTimes(bestTimes, onMerged) {
   useEffect(() => {
     try {
       const mergedTimes = mergeBestTimes(
@@ -48,8 +54,12 @@ export function usePersistBestTimes(bestTimes) {
       );
 
       localStorage.setItem(BEST_TIMES_STORAGE_KEY, JSON.stringify(mergedTimes));
+
+      if (!isSameBestTimes(mergedTimes, bestTimes)) {
+        onMerged(mergedTimes);
+      }
     } catch {
       return;
     }
-  }, [bestTimes]);
+  }, [bestTimes, onMerged]);
 }

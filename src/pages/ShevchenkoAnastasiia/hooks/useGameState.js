@@ -47,7 +47,7 @@ function calcElapsedSeconds(startedAt, now) {
 }
 
 function handleRevealCell(state, { row, col, now, seed }) {
-    if (
+  if (
     isGameOver(state.status) ||
     state.board[row][col].state !== CELL_STATE.CLOSED
   ) {
@@ -111,8 +111,14 @@ function handleSetElapsed(state, { seconds }) {
   return { ...state, elapsedSeconds };
 }
 
+function handleSyncBestTimes(state, { bestTimes }) {
+  return bestTimes === state.bestTimes ? state : { ...state, bestTimes };
+}
+
 function gameReducer(state, action) {
   switch (action.type) {
+    case GAME_ACTION.SYNC_BEST_TIMES:
+      return handleSyncBestTimes(state, action);
     case GAME_ACTION.REVEAL_CELL:
       return handleRevealCell(state, action);
     case GAME_ACTION.TOGGLE_FLAG:
@@ -135,7 +141,12 @@ export function useGameState() {
     (difficulty) => createInitialState(difficulty, loadBestTimes()),
   );
 
-  usePersistBestTimes(state.bestTimes);
+  const syncBestTimes = useCallback(
+    (bestTimes) => dispatch({ type: GAME_ACTION.SYNC_BEST_TIMES, bestTimes }),
+    [],
+  );
+
+  usePersistBestTimes(state.bestTimes, syncBestTimes);
 
   const openCell = useCallback(
     (row, col) =>
