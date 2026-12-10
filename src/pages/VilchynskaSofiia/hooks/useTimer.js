@@ -8,9 +8,9 @@ export function useTimer(isRunning, onTick) {
       return undefined;
     }
 
-    const startedAt = Date.now();
+    const startedAt = performance.now();
     const intervalId = setInterval(() => {
-      onTick(Math.floor((Date.now() - startedAt) / MS_IN_SECOND));
+      onTick(Math.floor((performance.now() - startedAt) / MS_IN_SECOND));
     }, TIMER_INTERVAL_MS);
 
     return () => clearInterval(intervalId);
