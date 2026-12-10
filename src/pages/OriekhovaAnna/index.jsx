@@ -137,7 +137,7 @@ function OriekhovaAnna() {
           <span>×—×—×—×—×—×—×—×—×—×—×—×—×</span>
         </div>
 
-        <main className={styles.gameMain}>
+        <div className={styles.gameMain}>
           <Board
             board={board}
             status={status}
@@ -147,7 +147,7 @@ function OriekhovaAnna() {
           />
 
           <SurvivalGuide />
-        </main>
+        </div>
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ function getBannerClass(status) {
 
 function getStatusText(status, triggeredCell) {
   if (status === GAME_STATUS.WIN) {
-    return 'Walkie-Talkie: "Alexandria is safe! Every walker marked or cleared."';
+    return 'Walkie-Talkie: "Alexandria is safe! Every safe sector cleared."';
   }
 
   if (status === GAME_STATUS.LOSE && triggeredCell) {

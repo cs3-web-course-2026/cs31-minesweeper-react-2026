@@ -1,4 +1,4 @@
-import rickImg from '../images/rick.jpg';
+import darylImg from '../images/daryl.jpg';
 import carlImg from '../images/carl.jpg';
 import walkerImg from '../images/walker.jpg';
 import styles from '../WalkingSweeper.module.css';
@@ -32,7 +32,7 @@ function SurvivalGuide() {
               className={`${styles.cell} ${styles.cellClosed} ${styles.cellFlagged} ${styles.cellFlaggedMine} ${styles.legendSwatch}`}
               aria-hidden="true"
             >
-              <img src={rickImg} alt="" className={styles.cellPortrait} />
+              <img src={darylImg} alt="" className={styles.cellPortrait} />
             </span>
             <span>Marked Walker (Flag)</span>
           </li>

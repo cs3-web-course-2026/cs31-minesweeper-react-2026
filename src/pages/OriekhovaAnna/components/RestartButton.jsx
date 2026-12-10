@@ -5,7 +5,6 @@ function RestartButton({ onRestart }) {
     <button
       type="button"
       className={styles.restartButton}
-      aria-label="Start new survival run"
       onClick={onRestart}
     >
       <span className={styles.restartIcon} aria-hidden="true">
