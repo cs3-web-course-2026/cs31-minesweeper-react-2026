@@ -1,0 +1,11 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--board-columns), var(--cell-size));
+  grid-template-rows: repeat(var(--board-rows), var(--cell-size));
+  background: #07040d;
+  border: 3px solid;
+  border-color: #05030a #3a2a52 #3a2a52 #05030a;
+  box-shadow:
+    0 0 0 1px rgb(25 227 255 / 35%),
+    0 0 24px rgb(25 227 255 / 18%);
+}

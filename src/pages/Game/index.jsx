@@ -220,25 +220,35 @@ function Game() {
       status: 'Complete',
     },
     {
-    id: 119,
-    title: 'Сапер - Кваст Артем',
-    description:
-      'React-версія Сапера: поле 10 × 10, 15 мін, рекурсивне відкриття, прапорці, таймер та керування клавіатурою і дотиком.',
-    author: 'Кваст Артем',
-    link: 'kvast-artem',
-    difficulty: 'Intermediate',
-    status: 'Complete',
-  },
-  {
-    id: 222,
-    title: 'Classic Minesweeper by Nikita Shevchenko',
-    description:
-      'A React migration of the classic 16×16 Minesweeper game with 40 mines, flood-fill reveal, flags, timer, and win/loss detection.',
-    author: 'Shevchenko Nikita',
-    link: 'shevchenko-nikita',
-    difficulty: 'Intermediate',
-    status: 'Complete',
-  },
+      id: 119,
+      title: 'Сапер - Кваст Артем',
+      description:
+        'React-версія Сапера: поле 10 × 10, 15 мін, рекурсивне відкриття, прапорці, таймер та керування клавіатурою і дотиком.',
+      author: 'Кваст Артем',
+      link: 'kvast-artem',
+      difficulty: 'Intermediate',
+      status: 'Complete',
+    },
+    {
+      id: 222,
+      title: 'Classic Minesweeper by Nikita Shevchenko',
+      description:
+        'A React migration of the classic 16×16 Minesweeper game with 40 mines, flood-fill reveal, flags, timer, and win/loss detection.',
+      author: 'Shevchenko Nikita',
+      link: 'shevchenko-nikita',
+      difficulty: 'Intermediate',
+      status: 'Complete',
+    },
+    {
+      id: 223,
+      title: 'Minesweeper by Sofiia Vilchynska',
+      description:
+        'A neon graffiti React Minesweeper with CSS Modules, flood-fill reveal, flags, a timer, keyboard flagging, and win/lose detection.',
+      author: 'Vilchynska Sofiia',
+      link: 'vilchynska-sofiia',
+      difficulty: 'Intermediate',
+      status: 'Complete',
+    },
   ];
 
   return (
