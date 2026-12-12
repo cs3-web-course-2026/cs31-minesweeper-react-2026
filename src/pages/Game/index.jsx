@@ -190,6 +190,16 @@ function Game() {
       status: 'Complete',
     },
     {
+      id: 18,
+      title: 'Minesweeper with Difficulty Levels',
+      description:
+        'Three difficulty levels, safe first click, best times saved per level, built from small components with hooks and CSS Modules',
+      author: 'Anastasiia Shevchenko',
+      link: 'shevchenko-anastasiia',
+      difficulty: 'Intermediate',
+      status: 'Complete',
+    },
+    {
       id: 220,
       title: 'Minesweeper by Oleksandr Zhydkov',
       description:
@@ -210,35 +220,45 @@ function Game() {
       status: 'Complete',
     },
     {
-    id: 119,
-    title: 'Сапер - Кваст Артем',
-    description:
-      'React-версія Сапера: поле 10 × 10, 15 мін, рекурсивне відкриття, прапорці, таймер та керування клавіатурою і дотиком.',
-    author: 'Кваст Артем',
-    link: 'kvast-artem',
-    difficulty: 'Intermediate',
-    status: 'Complete',
-  },
-  {
-    id: 222,
-    title: 'Classic Minesweeper by Nikita Shevchenko',
-    description:
-      'A React migration of the classic 16×16 Minesweeper game with 40 mines, flood-fill reveal, flags, timer, and win/loss detection.',
-    author: 'Shevchenko Nikita',
-    link: 'shevchenko-nikita',
-    difficulty: 'Intermediate',
-    status: 'Complete',
-  },
-  {
-    id: 223,
-    title: 'The Walking Sweeper by Oriekhova Anna',
-    description:
-      'A Walking Dead themed React Minesweeper (9×9, 10 walkers) with CSS Modules, recursive reveal, flags, timer, and win/loss status.',
-    author: 'Oriekhova Anna',
-    link: 'oriekhova-anna',
-    difficulty: 'Beginner',
-    status: 'Complete',
-  },
+      id: 119,
+      title: 'Сапер - Кваст Артем',
+      description:
+        'React-версія Сапера: поле 10 × 10, 15 мін, рекурсивне відкриття, прапорці, таймер та керування клавіатурою і дотиком.',
+      author: 'Кваст Артем',
+      link: 'kvast-artem',
+      difficulty: 'Intermediate',
+      status: 'Complete',
+    },
+    {
+      id: 222,
+      title: 'Classic Minesweeper by Nikita Shevchenko',
+      description:
+        'A React migration of the classic 16×16 Minesweeper game with 40 mines, flood-fill reveal, flags, timer, and win/loss detection.',
+      author: 'Shevchenko Nikita',
+      link: 'shevchenko-nikita',
+      difficulty: 'Intermediate',
+      status: 'Complete',
+    },
+    {
+      id: 223,
+      title: 'Minesweeper by Sofiia Vilchynska',
+      description:
+        'A neon graffiti React Minesweeper with CSS Modules, flood-fill reveal, flags, a timer, keyboard flagging, and win/lose detection.',
+      author: 'Vilchynska Sofiia',
+      link: 'vilchynska-sofiia',
+      difficulty: 'Intermediate',
+      status: 'Complete',
+    },
+    {
+      id: 224,
+      title: 'The Walking Sweeper by Oriekhova Anna',
+      description:
+        'A Walking Dead themed React Minesweeper (9×9, 10 walkers) with CSS Modules, recursive reveal, flags, timer, and win/loss status.',
+      author: 'Oriekhova Anna',
+      link: 'oriekhova-anna',
+      difficulty: 'Beginner',
+      status: 'Complete',
+    },
   ];
 
   return (

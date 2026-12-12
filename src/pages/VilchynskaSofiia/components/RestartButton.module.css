@@ -1,0 +1,77 @@
+.restartButton {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  cursor: pointer;
+  background: radial-gradient(
+    circle at 35% 28%,
+    var(--pink-soft),
+    var(--pink) 55%,
+    #9c0f5a 100%
+  );
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--cyan),
+    0 0 14px 2px rgb(255 46 151 / 75%),
+    inset 0 -3px 0 rgb(0 0 0 / 25%);
+  transition: transform var(--press-duration) ease-out;
+}
+
+.restartButton::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 32% 34%, var(--ink) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 68% 34%, var(--ink) 0 3px, transparent 3.5px);
+}
+
+.restartButton::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 14px;
+  height: 6px;
+  transform: translateX(-50%);
+  border: 2.5px solid var(--ink);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+}
+
+.restartButton:hover {
+  background-color: transparent;
+  border-color: var(--ink);
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.restartButton:active {
+  transform: scale(0.94);
+}
+
+.restartButton:active::after {
+  width: 7px;
+  height: 7px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.restartButton:focus-visible {
+  outline: 2px dashed var(--cyan);
+  outline-offset: 4px;
+}
+
+@media (width <= 420px) {
+  .restartButton {
+    width: 32px;
+    height: 32px;
+  }
+
+  .restartButton::after {
+    bottom: 5px;
+    width: 12px;
+    height: 5px;
+  }
+}

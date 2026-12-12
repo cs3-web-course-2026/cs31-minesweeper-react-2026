@@ -11,6 +11,7 @@ import IsaievaAnna from './pages/IsaievaAnna';
 import ShaposhnikovKostiantyn from './pages/ShaposhnikovKostiantyn';
 import VasylchenkoAlina from './pages/VasylchenkoAlina/Minesweeper';
 import HavrasPavlo from './pages/HavrasPavlo';
+import ShevchenkoAnastasiia from './pages/ShevchenkoAnastasiia';
 import HrabovyiIvan from './pages/HrabovyiIvan';
 import BraginaAlona from './pages/BraginaAlona';
 import KorzhykAnton from './pages/KorzhykAnton';
@@ -18,6 +19,7 @@ import KvastArtem from './pages/KvastArtem';
 import ZhydkovOleksandr from './pages/ZhydkovOleksandr';
 import DubinaPetro from './pages/DubinaPetro';
 import ShevchenkoNikita from './pages/ShevchenkoNikita';
+import VilchynskaSofiia from './pages/VilchynskaSofiia';
 import OriekhovaAnna from './pages/OriekhovaAnna';
 
 function App() {
@@ -37,6 +39,10 @@ function App() {
         />
         <Route path="vasylchenko-alina" element={<VasylchenkoAlina />} />
         <Route path="havras-pavlo" element={<HavrasPavlo />} />
+        <Route
+          path="shevchenko-anastasiia"
+          element={<ShevchenkoAnastasiia />}
+        />
         <Route path="hrabovyi-ivan" element={<HrabovyiIvan />} />
         <Route path="bragina-alona" element={<BraginaAlona />} />
         <Route path="korzhyk-anton" element={<KorzhykAnton />} />
@@ -45,6 +51,7 @@ function App() {
         <Route path="zhydkov-oleksandr" element={<ZhydkovOleksandr />} />
         <Route path="dubina-petro" element={<DubinaPetro />} />
         <Route path="shevchenko-nikita" element={<ShevchenkoNikita />} />
+        <Route path="vilchynska-sofiia" element={<VilchynskaSofiia />} />
         <Route path="oriekhova-anna" element={<OriekhovaAnna />} />
       </Route>
     </Routes>
