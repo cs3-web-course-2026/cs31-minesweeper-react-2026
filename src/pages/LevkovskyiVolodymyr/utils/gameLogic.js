@@ -25,8 +25,18 @@ export function generateField(rows, cols, minesCount, safeRow = -1, safeCol = -1
   const newBoard = createEmptyBoard(rows, cols);
 
   let minesPlaced = 0;
-  const maxPossibleMines = rows * cols - (safeRow !== -1 ? 1 : 0);
-  const targetMines = Math.min(minesCount, Math.max(0, maxPossibleMines));
+  let eligibleCells = rows * cols;
+  if (safeRow !== -1) {
+    eligibleCells = 0;
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        if (Math.abs(row - safeRow) > 1 || Math.abs(col - safeCol) > 1) {
+          eligibleCells++;
+        }
+      }
+    }
+  }
+  const targetMines = Math.min(minesCount, eligibleCells);
 
   while (minesPlaced < targetMines) {
     const randomRow = Math.floor(Math.random() * rows);

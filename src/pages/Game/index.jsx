@@ -64,11 +64,10 @@ function Game() {
     },
     {
       id: 2,
-      title: 'Minesweeper Game by Volodymyr Levkovskyi',
-      description:
-        'React-based 6x6 Minesweeper with timer, flags counter, safe first move, and modular component architecture.',
-      author: 'Volodymyr Levkovskyi',
-      link: 'levkovskyi-volodymyr',
+      title: 'Basic Minesweeper',
+      description: 'A simple implementation with basic game mechanics',
+      author: 'Author Name',
+      link: '#',
       difficulty: 'Beginner',
       status: 'Complete',
     },
@@ -89,6 +88,16 @@ function Game() {
       link: '#',
       difficulty: 'Advanced',
       status: 'Planning',
+    },
+    {
+      id: 5,
+      title: 'Minesweeper Game by Volodymyr Levkovskyi',
+      description:
+        'React-based 6x6 Minesweeper with timer, flags counter, safe first move, and modular component architecture.',
+      author: 'Volodymyr Levkovskyi',
+      link: 'levkovskyi-volodymyr',
+      difficulty: 'Beginner',
+      status: 'Complete',
     },
   ];
 

@@ -64,21 +64,30 @@ export function useMinesweeper(
         return;
       }
 
+      const initialTargetCell = board[row][col];
+
+      if (
+        initialTargetCell.state === CELL_STATE.OPENED ||
+        initialTargetCell.state === CELL_STATE.FLAGGED
+      ) {
+        return;
+      }
+
       let currentBoard = board;
 
       if (isFirstClick) {
-        currentBoard = generateField(rows, cols, minesCount, row, col);
+        const generatedBoard = generateField(rows, cols, minesCount, row, col);
+        currentBoard = generatedBoard.map((rowCells, rIndex) =>
+          rowCells.map((cell, cIndex) =>
+            board[rIndex][cIndex].state === CELL_STATE.FLAGGED
+              ? { ...cell, state: CELL_STATE.FLAGGED }
+              : cell,
+          ),
+        );
         setIsFirstClick(false);
       }
 
       const targetCell = currentBoard[row][col];
-
-      if (
-        targetCell.state === CELL_STATE.OPENED ||
-        targetCell.state === CELL_STATE.FLAGGED
-      ) {
-        return;
-      }
 
       if (targetCell.type === CELL_TYPE.MINE) {
         setExplodedCoordinates({ row, col });
