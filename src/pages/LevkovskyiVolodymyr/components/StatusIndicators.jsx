@@ -1,4 +1,4 @@
-import styles from './StatusIndicator.module.css';
+import styles from './StatusIndicators.module.css';
 
 export function Timer({ seconds }) {
   return <p className={styles.statusItem}>{seconds} s</p>;

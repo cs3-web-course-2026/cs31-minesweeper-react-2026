@@ -58,16 +58,14 @@ export function generateField(rows, cols, minesCount, safeRow = -1, safeCol = -1
     minesPlaced++;
   }
 
-  countNeighbourMines(newBoard, rows, cols);
-
-  return newBoard;
+  return countNeighbourMines(newBoard, rows, cols);
 }
 
 export function countNeighbourMines(board, rows, cols) {
-  for (let row = 0; row < rows; row++) {
-    for (let col = 0; col < cols; col++) {
-      if (board[row][col].type === CELL_TYPE.MINE) {
-        continue;
+  return board.map((rowCells, row) =>
+    rowCells.map((cell, col) => {
+      if (cell.type === CELL_TYPE.MINE) {
+        return { ...cell };
       }
 
       let count = 0;
@@ -87,9 +85,19 @@ export function countNeighbourMines(board, rows, cols) {
         }
       }
 
-      board[row][col].neighborMines = count;
-    }
-  }
+      return { ...cell, neighborMines: count };
+    }),
+  );
+}
+
+export function setCellState(board, row, col, state) {
+  return board.map((rowCells, rIndex) =>
+    rIndex === row
+      ? rowCells.map((cell, cIndex) =>
+          cIndex === col ? { ...cell, state } : cell,
+        )
+      : rowCells,
+  );
 }
 
 export function revealCellRecursively(board, startRow, startCol, rows, cols) {

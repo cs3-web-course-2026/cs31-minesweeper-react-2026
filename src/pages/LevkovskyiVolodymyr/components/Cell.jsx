@@ -32,16 +32,14 @@ export function Cell({
         cellContent = '💣';
         ariaLabel = `Row ${row + 1}, column ${col + 1}, mine`;
       }
-    } else {
-      if (cell.state === CELL_STATE.FLAGGED) {
-        cellClass = styles.flaggedWrong;
-        cellContent = '🚩';
-        ariaLabel = `Row ${row + 1}, column ${col + 1}, wrongly flagged`;
-      } else {
-        cellClass = styles.opened;
-        cellContent = cell.neighborMines || '';
-        ariaLabel = `Row ${row + 1}, column ${col + 1}, opened ${cell.neighborMines || 0} mines`;
-      }
+    } else if (cell.state === CELL_STATE.FLAGGED) {
+      cellClass = styles.flaggedWrong;
+      cellContent = '🚩';
+      ariaLabel = `Row ${row + 1}, column ${col + 1}, wrongly flagged`;
+    } else if (cell.state === CELL_STATE.OPENED) {
+      cellClass = styles.opened;
+      cellContent = cell.neighborMines || '';
+      ariaLabel = `Row ${row + 1}, column ${col + 1}, opened ${cell.neighborMines || 0} mines`;
     }
   } else {
     if (cell.state === CELL_STATE.OPENED) {
