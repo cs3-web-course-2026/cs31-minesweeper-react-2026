@@ -1,0 +1,13 @@
+button.button {
+  padding: 0.25rem;
+  border: 6px solid;
+  border-color: white #808080 #808080 white;
+  background: #c0c0c0;
+  cursor: pointer;
+}
+
+.smile {
+  display: block;
+  width: clamp(40px, 7vw, 60px);
+  height: clamp(40px, 7vw, 60px);
+}

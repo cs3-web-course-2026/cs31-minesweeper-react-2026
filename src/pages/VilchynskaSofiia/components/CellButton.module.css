@@ -1,0 +1,216 @@
+.cell {
+  position: relative;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 0;
+  font-family: var(--font-paint);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1;
+  transition: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.cell:hover {
+  transform: none;
+}
+
+.cell:focus-visible {
+  outline: 2px dashed var(--cyan);
+  outline-offset: -5px;
+}
+
+.cell.locked {
+  pointer-events: none;
+}
+
+.cell.closed,
+.cell.flagged {
+  background-color: #261a3a;
+  background-image:
+    var(--rivets),
+    linear-gradient(145deg, #3a2a55 0%, #261a3a 55%, #1a1229 100%);
+  border: 2px solid;
+  border-color: var(--plate-hi) var(--plate-lo) var(--plate-lo) var(--plate-hi);
+  cursor: crosshair;
+}
+
+.cell.closed:nth-child(5n + 2) {
+  background-image:
+    var(--rivets),
+    linear-gradient(145deg, #4b2459 0%, #2d1637 55%, #1e0f28 100%);
+}
+
+.cell.closed:nth-child(7n + 4) {
+  background-image:
+    var(--rivets),
+    linear-gradient(145deg, #1f3856 0%, #172a43 55%, #101c30 100%);
+}
+
+.cell.flagged {
+  box-shadow: inset 0 0 10px rgb(255 46 151 / 35%);
+}
+
+.cell.closed:hover,
+.cell.flagged:hover {
+  box-shadow:
+    inset 0 0 0 1px var(--pink),
+    inset 0 0 12px rgb(255 46 151 / 55%);
+}
+
+.cell.closed:active {
+  border-color: var(--plate-lo) var(--plate-hi) var(--plate-hi) var(--plate-lo);
+}
+
+.cell.opened,
+.cell.mine {
+  background-color: #0c0817;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 5px,
+    rgb(255 255 255 / 2.5%) 5px 6px
+  );
+  border: 1px solid rgb(120 85 170 / 28%);
+  box-shadow: inset 0 0 8px rgb(0 0 0 / 85%);
+  cursor: default;
+}
+
+.cell.opened {
+  text-shadow:
+    0 0 7px currentcolor,
+    2px 2px 0 rgb(0 0 0 / 80%);
+}
+
+.cell.number1 {
+  color: var(--cyan);
+}
+
+.cell.number2 {
+  color: var(--toxic);
+}
+
+.cell.number3 {
+  color: var(--pink);
+}
+
+.cell.number4 {
+  color: #b86bff;
+}
+
+.cell.number5 {
+  color: #ff8a3d;
+}
+
+.cell.number6 {
+  color: #00ffc8;
+}
+
+.cell.number7 {
+  color: #ffe14d;
+}
+
+.cell.number8 {
+  color: #efe8f5;
+}
+
+.cell.wrongFlag {
+  background-image:
+    var(--rivets), linear-gradient(145deg, #4d1a2c 0%, #2c0d19 100%);
+  box-shadow: inset 0 0 12px rgb(255 59 59 / 45%);
+}
+
+.cell.wrongFlag::after {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  background: var(--svg-cross) center / contain no-repeat;
+}
+
+.cell.mine {
+  background-color: #1a0a1f;
+}
+
+.cell.flagged::before,
+.cell.mine::before {
+  content: '';
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.cell.flagged::before {
+  background-image: var(--svg-flag);
+}
+
+.cell.mine::before {
+  background-image: var(--svg-bomb);
+}
+
+.cell.flagged.mine {
+  background:
+    var(--rivets),
+    linear-gradient(145deg, #2f5b2b 0%, #1e3a1c 55%, #132613 100%);
+  border: 2px solid;
+  border-color: #7cd94a #0b1a08 #0b1a08 #7cd94a;
+  box-shadow:
+    inset 0 0 12px rgb(157 255 79 / 45%),
+    0 0 8px rgb(157 255 79 / 35%);
+  cursor: default;
+}
+
+.cell.flagged.mine::before {
+  background-image: var(--svg-flag);
+}
+
+.cell.mine.exploded {
+  z-index: 2;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgb(255 255 255 / 28%) 0 8deg,
+      transparent 8deg 22deg
+    ),
+    radial-gradient(
+      circle,
+      #fff7c2 0%,
+      #ffd23f 22%,
+      var(--pink) 52%,
+      #5a0830 100%
+    );
+  border-color: var(--pink-soft);
+  box-shadow:
+    0 0 0 1px var(--pink-soft),
+    0 0 18px 4px rgb(255 46 151 / 85%),
+    inset 0 0 12px rgb(255 255 255 / 50%);
+}
+
+@keyframes boom {
+  0% {
+    transform: scale(1.5);
+    filter: brightness(2);
+  }
+
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cell.mine.exploded {
+    animation: boom var(--boom-duration) ease-out;
+  }
+}
+
+@media (width <= 420px) {
+  .cell {
+    font-size: 16px;
+  }
+}
