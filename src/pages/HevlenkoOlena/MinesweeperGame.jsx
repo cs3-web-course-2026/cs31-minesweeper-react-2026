@@ -16,9 +16,11 @@ import {
 } from './utils/gameLogic';
 import styles from './MinesweeperGame.module.css';
 
+const createSeed = () => Date.now() >>> 0;
+
 export default function MinesweeperGame() {
   const [field, setField] = useState(() =>
-    generateField(DEFAULT_ROWS, DEFAULT_COLS, DEFAULT_MINES),
+    generateField(DEFAULT_ROWS, DEFAULT_COLS, DEFAULT_MINES, createSeed()),
   );
   const [status, setStatus] = useState(GAME_STATUS.PROCESS);
   const [gameTime, setGameTime] = useState(0);
@@ -85,7 +87,9 @@ export default function MinesweeperGame() {
   };
 
   const handleRestart = () => {
-    setField(generateField(DEFAULT_ROWS, DEFAULT_COLS, DEFAULT_MINES));
+    setField(
+      generateField(DEFAULT_ROWS, DEFAULT_COLS, DEFAULT_MINES, createSeed()),
+    );
     setStatus(GAME_STATUS.PROCESS);
     setGameTime(0);
     setIsTimerRunning(false);
