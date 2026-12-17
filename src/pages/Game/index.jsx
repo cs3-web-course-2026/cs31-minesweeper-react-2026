@@ -196,6 +196,8 @@ function Game() {
         'Classic retro Minesweeper built with React and CSS Modules featuring recursive reveal, flags, timer, and win/lose detection.',
       author: 'Hevlenko Olena',
       link: 'hevlenko-olena',
+    },
+    {
       id: 18,
       title: 'Minesweeper with Difficulty Levels',
       description:
