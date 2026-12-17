@@ -1,0 +1,38 @@
+.board {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(var(--board-columns), minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.gridCell {
+  min-width: 0;
+}
+
+@media (width <= 600px) {
+  .board {
+    --touch-cell-size: 44px;
+    --touch-cell-gap: 0.5rem;
+
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--touch-cell-gap);
+    overflow-x: auto;
+    padding: 5px;
+  }
+
+  .row {
+    grid-template-columns:
+      repeat(var(--board-columns), minmax(var(--touch-cell-size), 1fr));
+    gap: var(--touch-cell-gap);
+    min-width:
+      calc(
+        var(--board-columns) * var(--touch-cell-size) +
+        (var(--board-columns) - 1) * var(--touch-cell-gap)
+      );
+  }
+}
