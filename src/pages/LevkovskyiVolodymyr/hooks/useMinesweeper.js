@@ -4,6 +4,7 @@ import {
   CELL_STATE,
   GAME_STATUS,
   BOARD_CONFIG,
+  TICK_INTERVAL_MS,
 } from '../constants/game';
 import {
   createEmptyBoard,
@@ -171,7 +172,7 @@ export function useMinesweeper(
 
     const timerId = setInterval(() => {
       dispatch({ type: ACTION.TICK });
-    }, 1000);
+    }, TICK_INTERVAL_MS);
 
     return () => {
       clearInterval(timerId);

@@ -21,3 +21,5 @@ export const BOARD_CONFIG = {
   DEFAULT_COLS: 6,
   DEFAULT_MINES: 6,
 };
+
+export const TICK_INTERVAL_MS = 1000;
