@@ -22,6 +22,8 @@ import ShevchenkoNikita from './pages/ShevchenkoNikita';
 import VilchynskaSofiia from './pages/VilchynskaSofiia';
 import OriekhovaAnna from './pages/OriekhovaAnna';
 
+import BondarenkoYehor from './pages/BondarenkoYehor';
+
 function App() {
   return (
     <Routes>
@@ -32,6 +34,7 @@ function App() {
         <Route path="mock-game" element={<MockGame />} />
         <Route path="zabava-artem" element={<ZabavaArtem />} />
         <Route path="kharyna-serhii" element={<Minesweeper />} />
+        <Route path="bondarenko-yehor" element={<BondarenkoYehor />} />
         <Route path="isaieva-anna" element={<IsaievaAnna />} />
         <Route
           path="shaposhnikov-kostiantyn"

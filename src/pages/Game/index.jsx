@@ -259,6 +259,16 @@ function Game() {
       difficulty: 'Beginner',
       status: 'Complete',
     },
+    {
+      id: 225,
+      title: 'Minesweeper by Yehor Bondarenko',
+      description:
+        'A React Minesweeper with a component architecture, useReducer game logic, timer, flagging, themes, and CSS Modules.',
+      author: 'Yehor Bondarenko',
+      link: 'bondarenko-yehor',
+      difficulty: 'Intermediate',
+      status: 'Complete',
+    },
   ];
 
   return (
