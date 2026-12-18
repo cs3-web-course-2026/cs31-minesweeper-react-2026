@@ -249,6 +249,16 @@ function Game() {
       difficulty: 'Intermediate',
       status: 'Complete',
     },
+    {
+      id: 224,
+      title: 'The Walking Sweeper by Oriekhova Anna',
+      description:
+        'A Walking Dead themed React Minesweeper (9×9, 10 walkers) with CSS Modules, recursive reveal, flags, timer, and win/loss status.',
+      author: 'Oriekhova Anna',
+      link: 'oriekhova-anna',
+      difficulty: 'Beginner',
+      status: 'Complete',
+    },
   ];
 
   return (
